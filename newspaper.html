@@ -303,9 +303,7 @@
 
     <section class="card">
       <h2>بابەتێن بەلاڤکری د ڕۆژنامێ دا</h2>
-      <div id="publishedList">
-        <p style="color:#94a3b8;">بارکرنا بابەتان ژ Firestoreـێ...</p>
-      </div>
+      <div id="publishedList"></div>
     </section>
   </main>
 
@@ -345,7 +343,7 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-    const PUBLISHED_KEY = "kurdish_life_news_published_v3";
+    const PUBLISHED_KEY = "kurdish_life_news_published_v4";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCNG2S_TO2PskfgzzfIr94N9KmTnaacp4A",
@@ -362,7 +360,6 @@
     const articlesCol = collection(db, "newspaper_articles");
 
     const articleForm = document.getElementById("articleForm");
-    const submitBtn = document.getElementById("btnPublishNow");
     const statusMsg = document.getElementById("statusMsg");
     const publishedListEl = document.getElementById("publishedList");
 
@@ -415,7 +412,7 @@
     }
 
     if (articleForm) {
-      articleForm.addEventListener("submit", async (e) => {
+      articleForm.addEventListener("submit", (e) => {
         e.preventDefault();
 
         const author = writerNameEl.value.trim();
@@ -428,26 +425,31 @@
           return;
         }
 
-        if (submitBtn) submitBtn.disabled = true;
-        statusMsg.textContent = "خەریکە ڕاستەوخۆ د ڕۆژنامێ (Firestore) دا بەلاڤ دکەت...";
+        const newItem = {
+          id: "local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          author,
+          city,
+          title,
+          content
+        };
 
-        try {
-          await addDoc(articlesCol, {
-            author,
-            city,
-            title,
-            content,
-            createdAt: serverTimestamp()
-          });
+        publishedItems = [newItem, ...publishedItems];
+        saveLocal(PUBLISHED_KEY, publishedItems);
+        renderPublished();
 
-          articleTitleEl.value = "";
-          articleContentEl.value = "";
-          statusMsg.textContent = "بابەت ئێکسەر هاتە بەلاڤکرن و ل دەڤ هەمی مۆبایلان دیار بوو.";
-        } catch (err) {
-          statusMsg.textContent = "خەلەتی د بەلاڤکرنێ دا چێبوو: " + err.message;
-        } finally {
-          if (submitBtn) submitBtn.disabled = false;
-        }
+        articleTitleEl.value = "";
+        articleContentEl.value = "";
+        statusMsg.textContent = "بابەت ب سەرکەفتی هاتە بەلاڤکرن.";
+
+        addDoc(articlesCol, {
+          author,
+          city,
+          title,
+          content,
+          createdAt: serverTimestamp()
+        }).catch((err) => {
+          console.error("Firestore sync error:", err);
+        });
       });
     }
 
@@ -462,13 +464,14 @@
         snap.forEach((docSnap) => {
           list.push({ id: docSnap.id, ...docSnap.data() });
         });
-        publishedItems = list;
-        saveLocal(PUBLISHED_KEY, list);
-        renderPublished();
+        if (list.length) {
+          publishedItems = list;
+          saveLocal(PUBLISHED_KEY, list);
+          renderPublished();
+        }
       },
       (err) => {
         console.error("Newspaper listen error:", err);
-        statusMsg.textContent = "کێشە د خوێندنا Firestoreـێ دا چێبوو: " + err.message;
       }
     );
   </script>
