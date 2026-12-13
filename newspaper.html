@@ -16,6 +16,7 @@
       background: #070b12;
       color: #f1f5f9;
       min-height: 100vh;
+      padding-bottom: 64px;
       line-height: 1.75;
     }
 
@@ -106,7 +107,7 @@
     .container {
       max-width: 920px;
       margin: 24px auto;
-      padding: 0 16px 36px;
+      padding: 0 16px 24px;
     }
 
     .card {
@@ -258,6 +259,61 @@
       color: #fbbf24;
       margin-bottom: 10px;
     }
+
+    /* ڕیکلاما ل بنی کو ژ چەپێ بۆ ڕاستێ دچیت */
+    .bottom-ad-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: linear-gradient(90deg, #0b1628 0%, #11223d 50%, #0b1628 100%);
+      border-top: 2px solid #1da1f2;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      padding: 9px 0;
+      direction: ltr;
+    }
+
+    .bottom-ad-track {
+      display: inline-block;
+      white-space: nowrap;
+      will-change: transform;
+      animation: adLeftToRight 16s linear infinite;
+    }
+
+    .bottom-ad-bar:hover .bottom-ad-track,
+    .bottom-ad-bar:active .bottom-ad-track {
+      animation-play-state: paused;
+    }
+
+    .ad-text {
+      display: inline-block;
+      color: #f8fafc;
+      font-size: 0.95rem;
+      font-weight: 700;
+      direction: rtl;
+      padding: 0 36px;
+    }
+
+    .ad-badge {
+      background: #f6c445;
+      color: #111827;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 8px;
+    }
+
+    @keyframes adLeftToRight {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(100vw);
+      }
+    }
   </style>
 </head>
 <body>
@@ -316,6 +372,16 @@
     </section>
   </main>
 
+  <!-- ڕیکلاما ل بنی ژ لایێ چەپێ بۆ لایێ ڕاستێ -->
+  <div class="bottom-ad-bar" aria-label="ڕیکلام">
+    <div class="bottom-ad-track">
+      <span class="ad-text">
+        <span class="ad-badge">ڕیکلام</span>
+        پڕۆژەیێ ژیانا کوردی — دروستکەر: نوژدار دژوار دۆسکی | بابەت و نڤیسینێن خۆ ل گەل مە بەلاڤ بکە
+      </span>
+    </div>
+  </div>
+
   <script>
     (function () {
       const btn = document.getElementById("btnOpenForm");
@@ -341,7 +407,8 @@
       query,
       orderBy,
       serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+    } from "
+    "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
     const PENDING_KEY = "kurdish_life_news_pending_v2";
     const PUBLISHED_KEY = "kurdish_life_news_published_v2";
@@ -391,7 +458,8 @@
       return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
+        .replace(/>/g, "&
+&gt;")
         .replace(/"/g, "&quot;");
     }
 
