@@ -692,3 +692,60 @@
 
       if (!name || !email || !age || !country || !city || !text) {
         statusMsg.textContent = "هیڤییە ناڤ، ئیمێل، ژی، دەولەت، باژێر و پێ
+                  statusMsg.textContent = "هیڤییە ناڤ، ئیمێل، ژی، دەولەت، باژێر و پێزانینێ هەمیان بنڤیسە.";
+        return;
+      }
+
+      const pending = loadItems(PENDING_KEY);
+      pending.unshift({
+        id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+        name,
+        email,
+        age,
+        country,
+        city,
+        title,
+        text
+      });
+
+      saveItems(PENDING_KEY, pending);
+      titleEl.value = "";
+      infoTextEl.value = "";
+      renderAll();
+
+      statusMsg.textContent = "پێزانین د لیستا پەسەندکرنێ دا پاشەکەفت بوو؛ خەریکە بۆ Formspree دەنێریت...";
+
+      if (FORMSPREE_URL) {
+        try {
+          const response = await fetch(FORMSPREE_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              name,
+              email,
+              age,
+              location: `${country}، ${city}`,
+              title: title || "پێزانینا مێژوویا کوردی",
+              message: text
+            })
+          });
+
+          if (response.ok) {
+            statusMsg.textContent = "پێزانین ب سەرکەفتوویی پاشەکەفت بوو و بۆ Formspree ژی هاتە فرێکرن.";
+          } else {
+            const errData = await response.json().catch(() => ({}));
+            statusMsg.textContent = "پێزانین پاشەکەفت بوو، لێ Formspree بەرسڤ نەدا: " + (errData.error || `کۆدی ${response.status}`);
+          }
+        } catch (_) {
+          statusMsg.textContent = "پێزانین د لیستا پەسەندکرنێ دا پاشەکەفت بوو، لێ پەیوەندییا ئینتەرنێتێ بۆ فرێکرنا Formspree نەبوو.";
+        }
+      }
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
