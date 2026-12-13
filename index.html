@@ -23,7 +23,7 @@
     .welcome-gate {
       position: fixed;
       inset: 0;
-      z-index: 999;
+      z-index: 9999;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -32,9 +32,7 @@
     }
 
     .welcome-gate.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+      display: none !important;
     }
 
     .welcome-card {
@@ -532,7 +530,11 @@
     function openPages() {
       const gate = document.getElementById("welcomeGate");
       const main = document.getElementById("appMainWrap");
-      if (gate) gate.remove();
+      if (gate) {
+        gate.classList.add("hidden");
+        gate.style.display = "none";
+        gate.remove();
+      }
       if (main) {
         main.classList.remove("locked");
         main.style.display = "block";
@@ -558,7 +560,7 @@
             <div class="welcome-badge">دروستکەرێ بەرنامەی: نوژدار دژوار دۆسکی — ژیانا کوردی</div>
             <h2>بخێرهاتن بۆ بەرنامەیێ مێژوویا کوردی</h2>
             <p>ئەڤ بەرنامە ب دەستێ نوژدار دژوار دۆسکی هاتییە چێکرن. دەستێ خۆ ل دوگمەیا ل خوارێ بدە دا بچییە ناڤ پەڕێن بەرنامەی.</p>
-            <button type="button" class="btn-welcome" onclick="openPages()">
+            <button type="button" class="btn-welcome" id="btnWelcomeEnter">
               توو بخێر هاتی بوو بەرنامەیێ مێژویا کوردی
             </button>
           </div>
@@ -567,6 +569,16 @@
       } else {
         gate.style.display = "flex";
         gate.classList.remove("hidden");
+      }
+      bindWelcomeButton();
+    }
+
+    function bindWelcomeButton() {
+      const btn = document.getElementById("btnWelcomeEnter");
+      if (btn) {
+        btn.onclick = openPages;
+        btn.removeEventListener("click", openPages);
+        btn.addEventListener("click", openPages);
       }
     }
 
@@ -684,15 +696,13 @@
 
       const name = fullNameEl.value.trim();
       const email = emailEl.value.trim();
-      const age = ageEl.value.trim();
       const country = countryEl.value.trim();
       const city = cityEl.value.trim();
       const title = titleEl.value.trim();
       const text = infoTextEl.value.trim();
 
       if (!name || !email || !age || !country || !city || !text) {
-        statusMsg.textContent = "هیڤییە ناڤ، ئیمێل، ژی، دەولەت، باژێر و پێ
-                  statusMsg.textContent = "هیڤییە ناڤ، ئیمێل، ژی، دەولەت، باژێر و پێزانینێ هەمیان بنڤیسە.";
+        statusMsg.textContent = "هیڤییە ناڤ، ئیمێل، ژی، دەولەت، باژێر و پێزانینێ هەمیان بنڤیسە.";
         return;
       }
 
@@ -745,6 +755,7 @@
       }
     }
 
+    bindWelcomeButton();
     renderAll();
   </script>
 </body>
