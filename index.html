@@ -1,89 +1,356 @@
 <!DOCTYPE html>
-<html lang="ku" dir="rtl">
+<html lang="ckb" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ڕۆژناما ژیانا کوردی - هنارتنا بابەتی</title>
+  <title>مێژووی کوردی — Kurdish Life</title>
   <style>
-    body {
-      margin: 0;
-      padding: 20px;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-    }
-    .box {
-      max-width: 520px;
-      margin: 0 auto;
-      background: #1e293b;
-      padding: 20px;
-      border-radius: 16px;
-    }
-    h2 {
-      margin-top: 0;
-      color: #38bdf8;
-    }
-    label {
-      display: block;
-      margin: 12px 0 6px;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-    input, textarea {
-      width: 100%;
+    * {
       box-sizing: border-box;
-      padding: 11px;
-      border-radius: 10px;
-      border: 1px solid #334155;
-      background: #0f172a;
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.95rem;
+      margin: 0;
+      padding: 0;
     }
-    textarea {
-      min-height: 130px;
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #101614 0%, #1c2823 100%);
+      color: #f3f6f4;
+      min-height: 100vh;
+      padding: 20px;
       line-height: 1.7;
     }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      color: #f6c445;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: #cfd8d3;
+      font-size: 0.98rem;
+    }
+
+    .top-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: #6ee7b7;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .top-link:hover {
+      text-decoration: underline;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .panel-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .panel-ask .panel-badge {
+      background: rgba(246, 196, 69, 0.18);
+      color: #f9d67a;
+      border: 1px solid rgba(246, 196, 69, 0.4);
+    }
+
+    .panel-info .panel-badge {
+      background: rgba(74, 222, 128, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+
+    .panel h2 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .question-box {
+      background: rgba(0, 0, 0, 0.22);
+      border-right: 4px solid #f6c445;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
     button {
-      margin-top: 16px;
-      width: 100%;
-      padding: 12px;
+      cursor: pointer;
       border: none;
       border-radius: 10px;
-      background: #38bdf8;
-      color: #061826;
-      font-weight: 800;
-      font-size: 1rem;
-      cursor: pointer;
+      padding: 10px 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      font-family: inherit;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
-    .note {
-      margin-top: 12px;
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      line-height: 1.6;
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-yes {
+      background: #eab308;
+      color: #141712;
+    }
+
+    .btn-no {
+      background: rgba(255, 255, 255, 0.14);
+      color: #f3f6f4;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-save {
+      background: #22c55e;
+      color: #0c1810;
+      margin-top: 10px;
+    }
+
+    .editor-box {
+      display: none;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .editor-box.show {
+      display: block;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+      color: #dbe4df;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      background: rgba(10, 15, 13, 0.75);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #86efac;
+      min-height: 22px;
+    }
+
+    .history-card {
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .history-card h3 {
+      color: #f6c445;
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .history-card p {
+      color: #e5ece8;
+      font-size: 0.98rem;
+    }
+
+    .user-note-box {
+      display: none;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .user-note-box.show {
+      display: block;
+    }
+
+    .user-note-box h3 {
+      color: #86efac;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h2>هنارتنا زانیاری و نڤیسینێن کوردی</h2>
+  <div class="container">
+    <header>
+      <h1>Kurdish Life — مێژووی کوردی</h1>
+      <p>پەڕەی دوو بەش: بەشێکی بۆ پرسیار و نووسین، و بەشەکەی تر بۆ زانیاریی مێژووی کوردی</p>
+      <a class="top-link" href="newspaper.html">چوون بۆ پەڕەی ڕۆژنامە (newspaper.html) ←</a>
+    </header>
 
-    <form action="https://formspree.io/f/mbgygnjk" method="POST">
-      <label for="email">1. ئیمێلێ تە *</label>
-      <input id="email" type="email" name="email" required placeholder="example@mail.com" />
+    <main class="split-grid">
+      <!-- بەشی یەکەم: پرسیار و نووسینی زانیاری دەربارەی مێژووی کوردی -->
+      <section class="panel panel-ask" aria-label="بەشی پرسیار و نووسین">
+        <span class="panel-badge">بەشی یەکەم</span>
+        <h2>پرسیار و تۆمارکردن</h2>
 
-      <label for="location">2. دەولەت و باژێر *</label>
-      <input id="location" type="text" name="location" required placeholder="بۆ نموونە: عێراق - دهۆک" />
+        <div class="question-box">
+          ئەرێ تە دڤێت توو پێزانینەکێ دەربارەی مێژووی کوردی بنڤێسی؟
+        </div>
 
-      <label for="content">3. نڤیسین یان پێزانینێن کوردی *</label>
-      <textarea id="content" name="content" required placeholder="هەر تشتەکێ دزانی ژ کوردایەتی و ژیانا کوردی ل ڤێرێ بنڤیسە..."></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn-yes" id="btnYes">بەڵێ، دەمەوێت بنووسم</button>
+          <button type="button" class="btn-no" id="btnNo">نەخێر، تەنها دەخوێنمەوە</button>
+        </div>
 
-      <button type="submit">بفرێکە بۆ پشکنینێ</button>
-    </form>
+        <div class="editor-box" id="editorBox">
+          <label for="noteTitle">سەردێڕی زانیارییەکەت:</label>
+          <input type="text" id="noteTitle" placeholder="بۆ نموونە: میرنشینە کوردییەکان یان مێژووی کولتووری کورد" />
 
-    <p class="note">
-      نڤیسین راستەوخۆ ناچیتە د ناڤ ڕۆژنامێ دا؛ پێشی بۆ سەحکرن و پشکنینێ دچیت و پشتی پەسەندکرنێ دهێتە زێدەکرن.
-    </p>
+          <label for="noteText">زانیارییەکەت دەربارەی مێژووی کوردی بنووسە:</label>
+          <textarea id="noteText" placeholder="لێرە زانیارییەکەی خۆت بنووسە..."></textarea>
+
+          <button type="button" class="btn-save" id="btnSave">پیشاندان لە لایەکەی تر</button>
+        </div>
+
+        <p class="status-msg" id="statusMsg"></p>
+      </section>
+
+      <!-- بەشی دووەم: زانیاری دەربارەی مێژووی کوردی -->
+      <section class="panel panel-info" aria-label="بەشی زانیاری مێژووی کوردی">
+        <span class="panel-badge">بەشی دووەم</span>
+        <h2>زانیاری دەربارەی مێژووی کوردی</h2>
+
+        <div class="history-card">
+          <h3>ڕەگ و مێژووی کۆن</h3>
+          <p>
+            گەلی کورد یەکێکە لە نەتەوە دێرینەکانی ڕۆژهەڵاتی ناوەڕاست کە بە درێژایی سەدەکان لە ناوچە شاخاوییەکانی کوردستان ژیاوە و خاوەنی مێژوو، زمان و دابونەریتی تایبەت بە خۆیەتی.
+          </p>
+        </div>
+
+        <div class="history-card">
+          <h3>میرنشینەکان، ئەدەب و کەلەپور</h3>
+          <p>
+            لە قۆناغە جیاوازەکاندا میرنشینە کوردییەکان وەک ئەردەڵان، بابان، سۆران، بادینان و بۆتان ڕۆڵیان هەبووە، هاوکات ئەدەب و شیعری کلاسیک و فۆلکلۆری کوردی لە ڕێگەی شاعیران و هونەرمەندانەوە گەشەی کردووە و پارێزراوە.
+          </p>
+        </div>
+
+        <div class="user-note-box" id="userNoteDisplay">
+          <h3 id="displayTitle">زانیاریی نووسراوی تۆ</h3>
+          <p id="displayBody"></p>
+        </div>
+      </section>
+    </main>
   </div>
+
+  <script>
+    const btnYes = document.getElementById("btnYes");
+    const btnNo = document.getElementById("btnNo");
+    const editorBox = document.getElementById("editorBox");
+    const noteTitle = document.getElementById("noteTitle");
+    const noteText = document.getElementById("noteText");
+    const btnSave = document.getElementById("btnSave");
+    const statusMsg = document.getElementById("statusMsg");
+    const userNoteDisplay = document.getElementById("userNoteDisplay");
+    const displayTitle = document.getElementById("displayTitle");
+    const displayBody = document.getElementById("displayBody");
+
+    const STORAGE_KEY = "kurdish_life_history_note_v1";
+
+    function renderSavedNote() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const data = JSON.parse(raw);
+        if (data && data.body) {
+          displayTitle.textContent = data.title ? data.title : "زانیاریی نووسراوی تۆ";
+          displayBody.textContent = data.body;
+          userNoteDisplay.classList.add("show");
+        }
+      } catch (_) {}
+    }
+
+    btnYes.addEventListener("click", () => {
+      editorBox.classList.add("show");
+      statusMsg.textContent = "فەرموو، زانیارییەکەی خۆت بنووسە.";
+      noteText.focus();
+    });
+
+    btnNo.addEventListener("click", () => {
+      editorBox.classList.remove("show");
+      statusMsg.textContent = "باشە، لە بەشی دووەمدا زانیارییەکانی مێژووی کوردی ببینە.";
+    });
+
+    btnSave.addEventListener("click", () => {
+      const body = noteText.value.trim();
+      const title = noteTitle.value.trim();
+
+      if (!body) {
+        statusMsg.textContent = "تکایە سەرەتا زانیارییەک بنووسە.";
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ title, body }));
+      renderSavedNote();
+      statusMsg.textContent = "زانیارییەکەت لە بەشی دووەمدا نیشان درا و پاشەکەوت کرا.";
+    });
+
+    renderSavedNote();
+  </script>
 </body>
 </html>
