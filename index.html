@@ -406,7 +406,7 @@
       <p>
         ئەڤ بەرنامە ب دەستێ نوژدار دژوار دۆسکی هاتییە چێکرن. دەستێ خۆ ل دوگمەیا ل خوارێ بدە دا بچییە ناڤ پەڕێن بەرنامەی.
       </p>
-      <button type="button" class="btn-welcome" id="btnWelcomeEnter" onclick="openPages()">
+      <button type="button" class="btn-welcome" id="btnWelcomeEnter">
         توو بخێر هاتی بوو بەرنامەیێ مێژویا کوردی
       </button>
     </div>
@@ -420,7 +420,7 @@
         <p>بەشێ ئێکێ بۆ پرسیار و فرێکرنا پێزانینان، و بەشێ دووێ ژی بۆ پێزانینێن مێژوویا کوردی پشتی پەسەندکرنێ د گروپی دا</p>
         <div class="nav-links">
           <a href="newspaper.html">چوون بۆ پەڕەیێ ڕۆژنامەیی (newspaper.html) ←</a>
-          <button type="button" class="btn-reopen-welcome" id="btnReopenWelcome" onclick="showWelcomeGate()">پەیاما بخێرهاتنێ نیشان بدە</button>
+          <button type="button" class="btn-reopen-welcome" id="btnReopenWelcome">پەیاما بخێرهاتنێ نیشان بدە</button>
         </div>
       </header>
 
@@ -434,11 +434,11 @@
           </div>
 
           <div class="btn-row">
-            <button type="button" class="action-btn btn-yes" id="btnYes" onclick="toggleForm(true)">بەلێ، دێ نڤیسم</button>
-            <button type="button" class="action-btn btn-no" id="btnNo" onclick="toggleForm(false)">نەخێر، دێ هەر دخوینم</button>
+            <button type="button" class="action-btn btn-yes" id="btnYes">بەلێ، دێ نڤیسم</button>
+            <button type="button" class="action-btn btn-no" id="btnNo">نەخێر، دێ هەر دخوینم</button>
           </div>
 
-          <form class="form-box" id="formBox" onsubmit="handleSubmit(event)">
+          <form class="form-box" id="formBox">
             <div class="two-cols">
               <div>
                 <label for="fullName">ناڤێ تە:</label>
@@ -478,7 +478,8 @@
 
             <button type="submit" class="action-btn btn-submit" id="btnSubmit">فرێ بکە بۆ پەسەندکرنێ د گروپی دا</button>
           </form>
-          <button type="button" class="action-btn btn-admin-add" id="btnAdminAdd" onclick="addByButton()">زێدەکرنا ڕاستەوخۆ (تایبەت ب من)</button>
+
+          <button type="button" class="action-btn btn-admin-add" id="btnAdminAdd">زێدەکرنا ڕاستەوخۆ (تایبەت ب من)</button>
           <p class="status-msg" id="statusMsg"></p>
 
           <div class="group-queue">
@@ -515,51 +516,7 @@
     </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-    import {
-      getFirestore,
-      collection,
-      addDoc,
-      onSnapshot,
-      query,
-      orderBy,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-    const PENDING_KEY = "kurdish_life_pending_v1";
-    const APPROVED_KEY = "kurdish_life_approved_v1";
-    const FORMSPREE_URL = "https://formspree.io/f/mbgygnjk";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyCNG2S_TO2PskfgzzfIr94N9KmTnaacp4A",
-      authDomain: "kurdish-life-86597.firebaseapp.com",
-      projectId: "kurdish-life-86597",
-      storageBucket: "kurdish-life-86597.firebasestorage.app",
-      messagingSenderId: "506980514257",
-      appId: "1:506980514257:web:4d78fd730857a4e69648f0",
-      measurementId: "G-0YTSSQ6019"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const approvedCol = collection(db, "approved_history");
-
-    const formBox = document.getElementById("formBox");
-    const statusMsg = document.getElementById("statusMsg");
-    const pendingList = document.getElementById("pendingList");
-    const approvedList = document.getElementById("approvedList");
-
-    const fullNameEl = document.getElementById("fullName");
-    const emailEl = document.getElementById("email");
-    const ageEl = document.getElementById("age");
-    const countryEl = document.getElementById("country");
-    const cityEl = document.getElementById("city");
-    const titleEl = document.getElementById("title");
-    const infoTextEl = document.getElementById("infoText");
-
-    let globalApprovedItems = [];
-
+  <script>
     function openPages() {
       const gate = document.getElementById("welcomeGate");
       const main = document.getElementById("appMainWrap");
@@ -606,16 +563,10 @@
       bindWelcomeButton();
     }
 
-    function bindWelcomeButton() {
-      const btn = document.getElementById("btnWelcomeEnter");
-      if (btn) {
-        btn.onclick = openPages;
-        btn.removeEventListener("click", openPages);
-        btn.addEventListener("click", openPages);
-      }
-    }
-
     function toggleForm(show) {
+      const formBox = document.getElementById("formBox");
+      const statusMsg = document.getElementById("statusMsg");
+      const fullNameEl = document.getElementById("fullName");
       if (!formBox || !statusMsg) return;
       if (show) {
         formBox.style.display = "block";
@@ -628,6 +579,71 @@
         statusMsg.textContent = "باشە، تو دشێی د بەشێ دووێ دا پێزانینێن مێژوویا کوردی بخوینی.";
       }
     }
+
+    function bindWelcomeButton() {
+      const btn = document.getElementById("btnWelcomeEnter");
+      if (btn) {
+        btn.onclick = openPages;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      bindWelcomeButton();
+      const reopenBtn = document.getElementById("btnReopenWelcome");
+      const btnYes = document.getElementById("btnYes");
+      const btnNo = document.getElementById("btnNo");
+      if (reopenBtn) reopenBtn.onclick = showWelcomeGate;
+      if (btnYes) btnYes.onclick = function () { toggleForm(true); };
+      if (btnNo) btnNo.onclick = function () { toggleForm(false); };
+    });
+
+    bindWelcomeButton();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const PENDING_KEY = "kurdish_life_pending_v1";
+    const APPROVED_KEY = "kurdish_life_approved_v1";
+    const FORMSPREE_URL = "https://formspree.io/f/mbgygnjk";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCNG2S_TO2PskfgzzfIr94N9KmTnaacp4A",
+      authDomain: "kurdish-life-86597.firebaseapp.com",
+      projectId: "kurdish-life-86597",
+      storageBucket: "kurdish-life-86597.firebasestorage.app",
+      messagingSenderId: "506980514257",
+      appId: "1:506980514257:web:4d78fd730857a4e69648f0",
+      measurementId: "G-0YTSSQ6019"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const approvedCol = collection(db, "approved_history");
+
+    const formBox = document.getElementById("formBox");
+    const statusMsg = document.getElementById("statusMsg");
+    const pendingList = document.getElementById("pendingList");
+    const approvedList = document.getElementById("approvedList");
+
+    const fullNameEl = document.getElementById("fullName");
+    const emailEl = document.getElementById("email");
+    const ageEl = document.getElementById("age");
+    const countryEl = document.getElementById("country");
+    const cityEl = document.getElementById("city");
+    const titleEl = document.getElementById("title");
+    const infoTextEl = document.getElementById("infoText");
+
+    let globalApprovedItems = [];
 
     function loadItems(key) {
       try {
@@ -700,7 +716,7 @@
       } else {
         pendingList.innerHTML = pending
           .map(
-            (item) => `
+                      (item) => `
           <div class="pending-item">
             <div class="pending-meta">
               <strong>ناڤ:</strong> ${escapeHtml(item.name)} |
@@ -708,8 +724,7 @@
               <strong>دەولەت:</strong> ${escapeHtml(item.country)} |
               <strong>باژێر:</strong> ${escapeHtml(item.city)}
             </div>
-            <h4 style="color:#f6c445;margin-bottom:4px;">${escapeHtml(item.title || "پێزانی
-                    <h4 style="color:#f6c445;margin-bottom:4px;">${escapeHtml(item.title || "پێزانینا مێژوویا کوردی")}</h4>
+            <h4 style="color:#f6c445;margin-bottom:4px;">${escapeHtml(item.title || "پێزانینا مێژوویا کوردی")}</h4>
             <p style="margin-bottom:10px;">${escapeHtml(item.text)}</p>
             <div class="btn-row" style="margin-bottom:0;">
               <button type="button" class="action-btn btn-approve" onclick="approveItem('${item.id}')">پەسەند بکە د گروپی دا</button>
@@ -868,25 +883,23 @@
       }
     }
 
-    window.openPages = openPages;
-    window.showWelcomeGate = showWelcomeGate;
-    window.toggleForm = toggleForm;
     window.approveItem = approveItem;
     window.rejectItem = rejectItem;
-    window.handleSubmit = handleSubmit;
-    window.addByButton = addByButton;
 
-    (function initAdminButton() {
-      const adminBtn = document.getElementById("btnAdminAdd");
-      if (!adminBtn) return;
+    if (formBox) {
+      formBox.addEventListener("submit", handleSubmit);
+    }
+
+    const adminBtn = document.getElementById("btnAdminAdd");
+    if (adminBtn) {
+      adminBtn.addEventListener("click", addByButton);
       if (localStorage.getItem("kurdish_life_admin_mode") === "yes") {
         adminBtn.style.display = "inline-block";
       }
-    })();
+    }
 
     (function setupSecretAdminUnlock() {
       const creatorTag = document.querySelector(".creator-tag");
-      const adminBtn = document.getElementById("btnAdminAdd");
       if (!creatorTag || !adminBtn) return;
 
       let tapCount = 0;
@@ -909,7 +922,6 @@
       });
     })();
 
-    bindWelcomeButton();
     listenGlobalApproved();
   </script>
 </body>
