@@ -80,19 +80,6 @@
       transform: scale(0.98);
     }
 
-    .btn-admin-publish {
-      background: #f6c445;
-      color: #111827;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 18px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      font-family: inherit;
-      cursor: pointer;
-      display: none;
-    }
-
     .back-link {
       color: #93c5fd;
       text-decoration: none;
@@ -178,41 +165,17 @@
       color: #07140b;
       border: none;
       border-radius: 10px;
-      padding: 10px 18px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .btn-approve {
-      background: #22c55e;
-      color: #07140b;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 13px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .btn-reject {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      border-radius: 8px;
-      padding: 8px 13px;
-      font-size: 0.88rem;
+      padding: 11px 20px;
+      font-size: 0.98rem;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
     }
 
     .status-msg {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: #86efac;
-      margin-top: 8px;
+      margin-top: 10px;
       min-height: 22px;
     }
 
@@ -241,26 +204,6 @@
       color: #e2e8f0;
     }
 
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
-    .pending-section {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(148, 163, 184, 0.16);
-    }
-
-    .pending-section h3 {
-      font-size: 1rem;
-      color: #fbbf24;
-      margin-bottom: 10px;
-    }
-
-    /* ڕیکلاما ل بنی کو ژ چەپێ بۆ ڕاستێ دچیت */
     .bottom-ad-bar {
       position: fixed;
       bottom: 0;
@@ -323,7 +266,6 @@
     <p class="newspaper-subtitle">دەنگ و زانیاری و نڤیسینێن کوردی ژ هەر جهان</p>
     <div class="top-actions">
       <button type="button" class="btn-send-article" id="btnOpenForm">هنارتنا بابەتی</button>
-      <button type="button" class="btn-admin-publish" id="btnAdminPublish">بەلاڤکرنا ڕاستەوخۆ (تایبەت ب من)</button>
       <a href="index.html" class="back-link">→ مێژوویا کوردی</a>
     </div>
   </header>
@@ -353,15 +295,10 @@
           <textarea id="articleContent" placeholder="بابەتێ خۆ ل ڤێرێ بنڤیسە..." required></textarea>
         </div>
 
-        <button type="submit" class="btn-submit">فرێ بکە بۆ پەسەندکرنێ</button>
+        <button type="submit" class="btn-submit" id="btnPublishNow">بەلاڤ بکە د ڕۆژنامێ دا</button>
       </form>
 
       <p class="status-msg" id="statusMsg"></p>
-
-      <div class="pending-section">
-        <h3>بابەتێن فرێکری (چاڤەڕێی پەسەندکرنێ)</h3>
-        <div id="pendingList"></div>
-      </div>
     </section>
 
     <section class="card">
@@ -372,7 +309,6 @@
     </section>
   </main>
 
-  <!-- ڕیکلاما ل بنی ژ لایێ چەپێ بۆ لایێ ڕاستێ -->
   <div class="bottom-ad-bar" aria-label="ڕیکلام">
     <div class="bottom-ad-track">
       <span class="ad-text">
@@ -407,12 +343,9 @@
       query,
       orderBy,
       serverTimestamp
-    } from "
-    "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-    const PENDING_KEY = "kurdish_life_news_pending_v2";
-    const PUBLISHED_KEY = "kurdish_life_news_published_v2";
-    const FORMSPREE_URL = "https://formspree.io/f/mbgygnjk";
+    const PUBLISHED_KEY = "kurdish_life_news_published_v3";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCNG2S_TO2PskfgzzfIr94N9KmTnaacp4A",
@@ -429,8 +362,8 @@
     const articlesCol = collection(db, "newspaper_articles");
 
     const articleForm = document.getElementById("articleForm");
+    const submitBtn = document.getElementById("btnPublishNow");
     const statusMsg = document.getElementById("statusMsg");
-    const pendingListEl = document.getElementById("pendingList");
     const publishedListEl = document.getElementById("publishedList");
 
     const writerNameEl = document.getElementById("writerName");
@@ -458,91 +391,33 @@
       return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
-        .replace(/>/g, "&
-&gt;")
+        .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    async function publishArticle(item) {
-      await addDoc(articlesCol, {
-        author: item.author,
-        city: item.city,
-        title: item.title,
-        content: item.content,
-        createdAt: serverTimestamp()
-      });
-    }
-
-    function renderAll() {
-      const pending = loadLocal(PENDING_KEY);
-
-      if (!pending.length) {
-        pendingListEl.innerHTML = "<p style='color:#94a3b8;font-size:0.9rem;'>نھا هیچ بابەتەکا چاڤەڕێی پەسەندکرنێ نینە.</p>";
-      } else {
-        pendingListEl.innerHTML = pending
-          .map(
-            (item) => `
-          <div class="article-item">
-            <div class="article-meta">نڤیسەر: ${escapeHtml(item.author)} | باژێر: ${escapeHtml(item.city)}</div>
-            <h3>${escapeHtml(item.title)}</h3>
-            <div class="article-body">${escapeHtml(item.content)}</div>
-            <div class="btn-row">
-              <button type="button" class="btn-approve" onclick="approveArticle('${item.id}')">پەسەند و بەلاڤ بکە</button>
-              <button type="button" class="btn-reject" onclick="rejectArticle('${item.id}')">ڕەد بکە</button>
-            </div>
-          </div>
-        `
-          )
-          .join("");
-      }
-
+    function renderPublished() {
       if (!publishedItems.length) {
         publishedListEl.innerHTML = "<p style='color:#94a3b8;'>هێشتا هیچ بابەتەک نەهاتیە بەلاڤکرن.</p>";
-      } else {
-        publishedListEl.innerHTML = publishedItems
-          .map(
-            (item) => `
-          <div class="article-item">
-            <div class="article-meta">نڤیسەر: ${escapeHtml(item.author)} | باژێر: ${escapeHtml(item.city)}</div>
-            <h3>${escapeHtml(item.title)}</h3>
-            <div class="article-body">${escapeHtml(item.content)}</div>
-          </div>
-        `
-          )
-          .join("");
+        return;
       }
+
+      publishedListEl.innerHTML = publishedItems
+        .map(
+          (item) => `
+        <div class="article-item">
+          <div class="article-meta">نڤیسەر: ${escapeHtml(item.author)} | باژێر: ${escapeHtml(item.city)}</div>
+          <h3>${escapeHtml(item.title)}</h3>
+          <div class="article-body">${escapeHtml(item.content)}</div>
+        </div>
+      `
+        )
+        .join("");
     }
-
-    async function approveArticle(id) {
-      const pending = loadLocal(PENDING_KEY);
-      const target = pending.find((x) => x.id === id);
-      if (!target) return;
-
-      const rest = pending.filter((x) => x.id !== id);
-      saveLocal(PENDING_KEY, rest);
-      renderAll();
-
-      try {
-        await publishArticle(target);
-        statusMsg.textContent = "بابەت ب سەرکەفتی د ڕۆژنامێ (Firestore) دا هاتە بەلاڤکرن.";
-      } catch (err) {
-        statusMsg.textContent = "خەلەتی د بەلاڤکرنا Firestore دا چێبوو: " + err.message;
-      }
-    }
-
-    function rejectArticle(id) {
-      const rest = loadLocal(PENDING_KEY).filter((x) => x.id !== id);
-      saveLocal(PENDING_KEY, rest);
-      renderAll();
-      statusMsg.textContent = "بابەت هاتە ڕەدکرن.";
-    }
-
-    window.approveArticle = approveArticle;
-    window.rejectArticle = rejectArticle;
 
     if (articleForm) {
       articleForm.addEventListener("submit", async (e) => {
         e.preventDefault();
+
         const author = writerNameEl.value.trim();
         const city = writerCityEl.value.trim();
         const title = articleTitleEl.value.trim();
@@ -553,92 +428,31 @@
           return;
         }
 
-        const pending = loadLocal(PENDING_KEY);
-        pending.unshift({
-          id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
-          author,
-          city,
-          title,
-          content
-        });
-        saveLocal(PENDING_KEY, pending);
+        if (submitBtn) submitBtn.disabled = true;
+        statusMsg.textContent = "خەریکە ڕاستەوخۆ د ڕۆژنامێ (Firestore) دا بەلاڤ دکەت...";
 
-        articleTitleEl.value = "";
-        articleContentEl.value = "";
-        renderAll();
-        statusMsg.textContent = "بابەت هاتە فرێکرن بۆ لیستا پەسەندکرنێ...";
-
-        if (FORMSPREE_URL) {
-          try {
-            await fetch(FORMSPREE_URL, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-              },
-              body: JSON.stringify({
-                section: "ڕۆژناما ژیانا کوردی",
-                author,
-                city,
-                title,
-                message: content
-              })
-            });
-          } catch (_) {}
-        }
-      });
-    }
-
-    const adminPublishBtn = document.getElementById("btnAdminPublish");
-    if (adminPublishBtn) {
-      if (localStorage.getItem("kurdish_life_admin_mode") === "yes") {
-        adminPublishBtn.style.display = "inline-block";
-      }
-      adminPublishBtn.addEventListener("click", async () => {
-        if (articleForm && !articleForm.classList.contains("show")) {
-          articleForm.classList.add("show");
-        }
-        const author = writerNameEl.value.trim();
-        const city = writerCityEl.value.trim();
-        const title = articleTitleEl.value.trim();
-        const content = articleContentEl.value.trim();
-
-        if (!author || !city || !title || !content) {
-          statusMsg.textContent = "ناڤ، باژێر، سەردێڕ و ناڤەرۆکا بابەتی بنڤیسە پاشی ل بەلاڤکرنا ڕاستەوخۆ بدە.";
-          return;
-        }
-
-        statusMsg.textContent = "خەریکە د Firestoreـێ دا بەلاڤ دکەت...";
         try {
-          await publishArticle({ author, city, title, content });
+          await addDoc(articlesCol, {
+            author,
+            city,
+            title,
+            content,
+            createdAt: serverTimestamp()
+          });
+
           articleTitleEl.value = "";
           articleContentEl.value = "";
-          statusMsg.textContent = "بابەت ب سەرکەفتی د ڕۆژنامێ دا هاتە بەلاڤکرن.";
+          statusMsg.textContent = "بابەت ئێکسەر هاتە بەلاڤکرن و ل دەڤ هەمی مۆبایلان دیار بوو.";
         } catch (err) {
-          statusMsg.textContent = "خەلەتی: " + err.message;
-        }
-      });
-    }
-
-    const creatorTag = document.getElementById("creatorTag");
-    if (creatorTag && adminPublishBtn) {
-      let taps = 0;
-      let lastTap = 0;
-      creatorTag.addEventListener("click", () => {
-        const now = Date.now();
-        if (now - lastTap > 2500) taps = 0;
-        lastTap = now;
-        taps += 1;
-        if (taps >= 5) {
-          taps = 0;
-          localStorage.setItem("kurdish_life_admin_mode", "yes");
-          adminPublishBtn.style.display = "inline-block";
+          statusMsg.textContent = "خەلەتی د بەلاڤکرنێ دا چێبوو: " + err.message;
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
         }
       });
     }
 
     publishedItems = loadLocal(PUBLISHED_KEY);
-    renderAll();
+    renderPublished();
 
     const q = query(articlesCol, orderBy("createdAt", "desc"));
     onSnapshot(
@@ -650,10 +464,11 @@
         });
         publishedItems = list;
         saveLocal(PUBLISHED_KEY, list);
-        renderAll();
+        renderPublished();
       },
       (err) => {
         console.error("Newspaper listen error:", err);
+        statusMsg.textContent = "کێشە د خوێندنا Firestoreـێ دا چێبوو: " + err.message;
       }
     );
   </script>
