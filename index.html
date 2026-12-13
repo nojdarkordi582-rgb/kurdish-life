@@ -448,8 +448,8 @@
           </div>
 
           <div class="btn-row">
-            <button type="button" class="action-btn btn-yes" id="btnYes">بەلێ، دێ نڤیسم</button>
-            <button type="button" class="action-btn btn-no" id="btnNo">نەخێر، دێ هەر دخوینم</button>
+            <button type="button" class="action-btn btn-yes" id="btnYes" onclick="var f=document.getElementById('formBox');var s=document.getElementById('statusMsg');var n=document.getElementById('fullName');if(f){f.style.display='block';f.classList.add('show');}if(s){s.textContent='فەرموو، زانیاریێن خۆ و پێزانینا مێژوویا کوردی تژی بکە.';}if(n){n.focus();}">بەلێ، دێ نڤیسم</button>
+            <button type="button" class="action-btn btn-no" id="btnNo" onclick="var f=document.getElementById('formBox');var s=document.getElementById('statusMsg');if(f){f.style.display='none';f.classList.remove('show');}if(s){s.textContent='باشە، تو دشێی د بەشێ دووێ دا پێزانینێن مێژوویا کوردی بخوینی.';}">نەخێر، دێ هەر دخوینم</button>
           </div>
 
           <div class="form-box" id="formBox">
@@ -669,14 +669,4 @@
           .map(
             (item) => `
           <div class="approved-card">
-            <div class="sender-banner">
-              <span><strong>ناڤ:</strong> ${escapeHtml(item.name)}</span>
-              <span><strong>ژی:</strong> ${escapeHtml(item.age)}</span>
-              <span><strong>دەولەت:</strong> ${escapeHtml(item.country)}</span>
-              <span><strong>باژێر:</strong> ${escapeHtml(item.city)}</span>
-            </div>
-            <h3>${escapeHtml(item.title || "پێزانینا پەسەندکری دەربارەی مێژوویا کوردی")}</h3>
-            <p>${escapeHtml(item.text)}</p>
-          </div>
-        `
-       
+          
