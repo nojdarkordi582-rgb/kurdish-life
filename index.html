@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ژیانا کوردی — مێژوویا کوردی | نوژدار دژوار دۆسکی</title>
   <style>
-    * {
+    * {  .btn-admin-add {
+    background: #f6c445;
+    color: #141712;
+    display: none;
+    }
+      
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -472,7 +477,7 @@
 
             <button type="submit" class="action-btn btn-submit" id="btnSubmit">فرێ بکە بۆ پەسەندکرنێ د گروپی دا</button>
           </form>
-
+          <button type="button" class="action-btn btn-admin-add" id="btnAdminAdd" onclick="addByButton()">زێدەکرنا ڕاستەوخۆ (تایبەت ب من)</button>
           <p class="status-msg" id="statusMsg"></p>
 
           <div class="group-queue">
@@ -757,6 +762,46 @@
 
     bindWelcomeButton();
     renderAll();
+      function addByButton() {
+    const name = fullNameEl.value.trim();
+    const email = emailEl.value.trim();
+    const age = ageEl.value.trim();
+    const country = countryEl.value.trim();
+    const city = cityEl.value.trim();
+    const title = titleEl.value.trim();
+    const text = infoTextEl.value.trim();
+
+    if (!name || !age || !country || !city || !text) {
+      statusMsg.textContent = "هیڤییە ناڤ، ژی، دەولەت، باژێر و پێزانینێ بنڤیسە.";
+      return;
+    }
+
+    const approved = loadItems(APPROVED_KEY);
+    approved.unshift({
+      id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+      name,
+      email,
+      age,
+      country,
+      city,
+      title,
+      text
+    });
+
+    saveItems(APPROVED_KEY, approved);
+    titleEl.value = "";
+    infoTextEl.value = "";
+    renderAll();
+    statusMsg.textContent = "پێزانین ب دوگمەکێ بێی پەسەندکرن د بەشێ دووێ دا هاتە زێدەکرن.";
+  }
+
+  (function initAdminButton() {
+    const adminBtn = document.getElementById("btnAdminAdd");
+    if (!adminBtn) return;
+    if (localStorage.getItem("kurdish_life_admin_mode") === "yes") {
+      adminBtn.style.display = "inline-block";
+    }
+  })();
   </script>
 </body>
 </html>
