@@ -419,7 +419,7 @@
       <p>
         ئەڤ بەرنامە ب دەستێ نوژدار دژوار دۆسکی هاتییە چێکرن. دەستێ خۆ ل دوگمەیا ل خوارێ بدە دا بچییە ناڤ پەڕێن بەرنامەی.
       </p>
-      <button type="button" class="btn-welcome" id="btnWelcomeEnter">
+      <button type="button" class="btn-welcome" id="btnWelcomeEnter" onclick="openPages()">
         توو بخێر هاتی بوو بەرنامەیێ مێژویا کوردی
       </button>
     </div>
@@ -434,7 +434,7 @@
         <p>بەشێ ئێکێ بۆ پرسیار و فرێکرنا پێزانینان، و بەشێ دووێ ژی بۆ پێزانینێن مێژوویا کوردی پشتی پەسەندکرنێ د گروپی دا</p>
         <div class="nav-links">
           <a href="newspaper.html">چوون بۆ پەڕەیێ ڕۆژنامەیی (newspaper.html) ←</a>
-          <button type="button" class="btn-reopen-welcome" id="btnReopenWelcome">پەیاما بخێرهاتنێ نیشان بدە</button>
+          <button type="button" class="btn-reopen-welcome" id="btnReopenWelcome" onclick="showWelcomeGate()">پەیاما بخێرهاتنێ نیشان بدە</button>
         </div>
       </header>
 
@@ -565,39 +565,45 @@
     const titleEl = document.getElementById("title");
     const infoTextEl = document.getElementById("infoText");
 
-    function openPages() {
-      if (welcomeGate) {
-        welcomeGate.classList.add("hidden");
-        welcomeGate.style.display = "none";
+    window.openPages = function () {
+      const gate = document.getElementById("welcomeGate");
+      const main = document.getElementById("appMainWrap");
+      if (gate) {
+        gate.classList.add("hidden");
+        gate.style.setProperty("display", "none", "important");
+        gate.style.visibility = "hidden";
+        gate.style.opacity = "0";
+        gate.style.pointerEvents = "none";
       }
-      if (appMainWrap) {
-        appMainWrap.classList.remove("locked");
-        appMainWrap.style.display = "block";
+      if (main) {
+        main.classList.remove("locked");
+        main.style.setProperty("display", "block", "important");
       }
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
+      window.scrollTo(0, 0);
+    };
 
-    function showWelcomeGate() {
-      if (appMainWrap) {
-        appMainWrap.classList.add("locked");
-        appMainWrap.style.display = "none";
+    window.showWelcomeGate = function () {
+      const gate = document.getElementById("welcomeGate");
+      const main = document.getElementById("appMainWrap");
+      if (main) {
+        main.classList.add("locked");
+        main.style.setProperty("display", "none", "important");
       }
-      if (welcomeGate) {
-        welcomeGate.style.display = "flex";
-        requestAnimationFrame(() => welcomeGate.classList.remove("hidden"));
+      if (gate) {
+        gate.style.setProperty("display", "flex", "important");
+        gate.style.visibility = "visible";
+        gate.style.opacity = "1";
+        gate.style.pointerEvents = "auto";
+        requestAnimationFrame(() => gate.classList.remove("hidden"));
       }
-    }
+    };
 
     if (btnWelcomeEnter) {
-      btnWelcomeEnter.addEventListener("click", openPages);
-      btnWelcomeEnter.addEventListener("touchend", function (e) {
-        e.preventDefault();
-        openPages();
-      }, { passive: false });
+      btnWelcomeEnter.addEventListener("click", window.openPages);
     }
 
     if (btnReopenWelcome) {
-      btnReopenWelcome.addEventListener("click", showWelcomeGate);
+      btnReopenWelcome.addEventListener("click", window.showWelcomeGate);
     }
 
     function loadItems(key) {
@@ -687,15 +693,3 @@
       renderAll();
       statusMsg.textContent = "پێزانین د گروپی دا هاتە پەسەندکرن و ب ناڤێ نڤیسەری ل لایێ دی خویا بوو.";
     };
-
-    window.rejectItem = function (id) {
-      const pending = loadItems(PENDING_KEY).filter((x) => x.id !== id);
-      saveItems(PENDING_KEY, pending);
-      renderAll();
-      statusMsg.textContent = "پێزانین هاتە ڕەدکرن.";
-    };
-
-    if (btnYes) {
-      btnYes.addEventListener("click", () => {
-        formBox.classList.add("show");
-        statusMsg.textContent = "فەرموو، زانیاریێن خۆ و پێزانینا مێژوویا کو
