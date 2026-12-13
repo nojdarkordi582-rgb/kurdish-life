@@ -20,7 +20,6 @@
       line-height: 1.75;
     }
 
-    /* شاشەیا دەستپێکێ یا بخێرهاتنێ */
     .welcome-gate {
       position: fixed;
       inset: 0;
@@ -396,7 +395,6 @@
   </style>
 </head>
 <body>
-  <!-- دەستپێکا بەرنامەی ب بخێرهاتنا مێهڤانان -->
   <div class="welcome-gate" id="welcomeGate" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
     <div class="welcome-card">
       <div class="welcome-badge">دروستکەرێ بەرنامەی: نوژدار دژوار دۆسکی — ژیانا کوردی</div>
@@ -410,7 +408,6 @@
     </div>
   </div>
 
-  <!-- پەڕێن سەرەکی یێن بەرنامەی پشتی داگرتنا دوگمەیا بخێرهاتنێ -->
   <div class="app-main-wrap locked" id="appMainWrap">
     <div class="container">
       <header>
@@ -424,7 +421,6 @@
       </header>
 
       <main class="split-grid">
-        <!-- بەشێ ئێکێ: پرسیار، فرێکرنا زانیاریێن کەسی و پێزانینێ، و پەسەندکرن د گروپی دا -->
         <section class="panel panel-ask" aria-label="بەشێ پرسیار و فرێکرنێ">
           <span class="panel-badge">بەشێ ئێکێ</span>
           <h2>پرسیار و فرێکرنا پێزانینێ</h2>
@@ -487,7 +483,6 @@
           </div>
         </section>
 
-        <!-- بەشێ دووێ: پێزانین دەربارەی مێژوویا کوردی -->
         <section class="panel panel-info" aria-label="بەشێ پێزانینێن مێژوویا کوردی">
           <span class="panel-badge">بەشێ دووێ</span>
           <h2>پێزانین دەربارەی مێژوویا کوردی</h2>
@@ -690,4 +685,10 @@
       const name = fullNameEl.value.trim();
       const email = emailEl.value.trim();
       const age = ageEl.value.trim();
-    
+      const country = countryEl.value.trim();
+      const city = cityEl.value.trim();
+      const title = titleEl.value.trim();
+      const text = infoTextEl.value.trim();
+
+      if (!name || !email || !age || !country || !city || !text) {
+        statusMsg.textContent = "هیڤییە ناڤ، ئیمێل، ژی، دەولەت، باژێر و پێ
