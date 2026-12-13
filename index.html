@@ -30,7 +30,6 @@
       justify-content: center;
       padding: 20px;
       background: radial-gradient(circle at top, #1f332b 0%, #0b110f 75%);
-      transition: opacity 0.25s ease, visibility 0.25s ease;
     }
 
     .welcome-gate.hidden {
@@ -419,7 +418,7 @@
       <p>
         ئەڤ بەرنامە ب دەستێ نوژدار دژوار دۆسکی هاتییە چێکرن. دەستێ خۆ ل دوگمەیا ل خوارێ بدە دا بچییە ناڤ پەڕێن بەرنامەی.
       </p>
-      <button type="button" class="btn-welcome" id="btnWelcomeEnter" onclick="openPages()">
+      <button type="button" class="btn-welcome" id="btnWelcomeEnter" onclick="var g=document.getElementById('welcomeGate');var m=document.getElementById('appMainWrap');if(g){g.remove();}if(m){m.classList.remove('locked');m.style.display='block';}window.scrollTo(0,0);">
         توو بخێر هاتی بوو بەرنامەیێ مێژویا کوردی
       </button>
     </div>
@@ -569,38 +568,44 @@
       const gate = document.getElementById("welcomeGate");
       const main = document.getElementById("appMainWrap");
       if (gate) {
-        gate.classList.add("hidden");
-        gate.style.setProperty("display", "none", "important");
-        gate.style.visibility = "hidden";
-        gate.style.opacity = "0";
-        gate.style.pointerEvents = "none";
+        gate.remove();
       }
       if (main) {
         main.classList.remove("locked");
-        main.style.setProperty("display", "block", "important");
+        main.style.display = "block";
       }
       window.scrollTo(0, 0);
     };
 
     window.showWelcomeGate = function () {
-      const gate = document.getElementById("welcomeGate");
+      let gate = document.getElementById("welcomeGate");
       const main = document.getElementById("appMainWrap");
       if (main) {
         main.classList.add("locked");
-        main.style.setProperty("display", "none", "important");
+        main.style.display = "none";
       }
-      if (gate) {
-        gate.style.setProperty("display", "flex", "important");
-        gate.style.visibility = "visible";
-        gate.style.opacity = "1";
-        gate.style.pointerEvents = "auto";
-        requestAnimationFrame(() => gate.classList.remove("hidden"));
+      if (!gate) {
+        gate = document.createElement("div");
+        gate.className = "welcome-gate";
+        gate.id = "welcomeGate";
+        gate.setAttribute("role", "dialog");
+        gate.setAttribute("aria-modal", "true");
+        gate.innerHTML = `
+          <div class="welcome-card">
+            <div class="welcome-badge">دروستکەرێ بەرنامەی: نوژدار دژوار دۆسکی — ژیانا کوردی</div>
+            <h2>بخێرهاتن بۆ بەرنامەیێ مێژوویا کوردی</h2>
+            <p>ئەڤ بەرنامە ب دەستێ نوژدار دژوار دۆسکی هاتییە چێکرن. دەستێ خۆ ل دوگمەیا ل خوارێ بدە دا بچییە ناڤ پەڕێن بەرنامەی.</p>
+            <button type="button" class="btn-welcome" onclick="var g=document.getElementById('welcomeGate');var m=document.getElementById('appMainWrap');if(g){g.remove();}if(m){m.classList.remove('locked');m.style.display='block';}window.scrollTo(0,0);">
+              توو بخێر هاتی بوو بەرنامەیێ مێژویا کوردی
+            </button>
+          </div>
+        `;
+        document.body.prepend(gate);
+      } else {
+        gate.style.display = "flex";
+        gate.classList.remove("hidden");
       }
     };
-
-    if (btnWelcomeEnter) {
-      btnWelcomeEnter.addEventListener("click", window.openPages);
-    }
 
     if (btnReopenWelcome) {
       btnReopenWelcome.addEventListener("click", window.showWelcomeGate);
@@ -674,22 +679,4 @@
             <p>${escapeHtml(item.text)}</p>
           </div>
         `
-          )
-          .join("");
-      }
-    }
-
-    window.approveItem = function (id) {
-      const pending = loadItems(PENDING_KEY);
-      const approved = loadItems(APPROVED_KEY);
-      const target = pending.find((x) => x.id === id);
-      if (!target) return;
-
-      const remaining = pending.filter((x) => x.id !== id);
-      approved.unshift(target);
-
-      saveItems(PENDING_KEY, remaining);
-      saveItems(APPROVED_KEY, approved);
-      renderAll();
-      statusMsg.textContent = "پێزانین د گروپی دا هاتە پەسەندکرن و ب ناڤێ نڤیسەری ل لایێ دی خویا بوو.";
-    };
+       
