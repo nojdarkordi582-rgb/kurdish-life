@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ڕۆژناما ژیانا کوردی - هنارتنا بابەتی</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .box {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 16px;
+    }
+    h2 {
+      margin-top: 0;
+      color: #38bdf8;
+    }
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    input, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    textarea {
+      min-height: 130px;
+      line-height: 1.7;
+    }
+    button {
+      margin-top: 16px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #38bdf8;
+      color: #061826;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .note {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>هنارتنا زانیاری و نڤیسینێن کوردی</h2>
+
+    <form action="https://formspree.io/f/mbgygnjk" method="POST">
+      <label for="email">1. ئیمێلێ تە *</label>
+      <input id="email" type="email" name="email" required placeholder="example@mail.com" />
+
+      <label for="location">2. دەولەت و باژێر *</label>
+      <input id="location" type="text" name="location" required placeholder="بۆ نموونە: عێراق - دهۆک" />
+
+      <label for="content">3. نڤیسین یان پێزانینێن کوردی *</label>
+      <textarea id="content" name="content" required placeholder="هەر تشتەکێ دزانی ژ کوردایەتی و ژیانا کوردی ل ڤێرێ بنڤیسە..."></textarea>
+
+      <button type="submit">بفرێکە بۆ پشکنینێ</button>
+    </form>
+
+    <p class="note">
+      نڤیسین راستەوخۆ ناچیتە د ناڤ ڕۆژنامێ دا؛ پێشی بۆ سەحکرن و پشکنینێ دچیت و پشتی پەسەندکرنێ دهێتە زێدەکرن.
+    </p>
+  </div>
+</body>
+</html>
