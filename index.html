@@ -563,19 +563,40 @@
     const cityEl = document.getElementById("city");
     const titleEl = document.getElementById("title");
     const infoTextEl = document.getElementById("infoText");
-
-    function openPages() {
-      welcomeGate.classList.add("hidden");
-      appMainWrap.classList.remove("locked");
+        function openPages() {
+      if (welcomeGate) {
+        welcomeGate.classList.add("hidden");
+        welcomeGate.style.display = "none";
+      }
+      if (appMainWrap) {
+        appMainWrap.classList.remove("locked");
+        appMainWrap.style.display = "block";
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     function showWelcomeGate() {
-      appMainWrap.classList.add("locked");
-      welcomeGate.classList.remove("hidden");
+      if (appMainWrap) {
+        appMainWrap.classList.add("locked");
+        appMainWrap.style.display = "none";
+      }
+      if (welcomeGate) {
+        welcomeGate.style.display = "flex";
+        requestAnimationFrame(() => welcomeGate.classList.remove("hidden"));
+      }
     }
 
-    btnWelcomeEnter.addEventListener("click", openPages);
-    btnReopenWelcome.addEventListener("click", showWelcomeGate);
+    if (btnWelcomeEnter) {
+      btnWelcomeEnter.addEventListener("click", openPages);
+      btnWelcomeEnter.addEventListener("touchend", function (e) {
+        e.preventDefault();
+        openPages();
+      }, { passive: false });
+    }
+
+    if (btnReopenWelcome) {
+      btnReopenWelcome.addEventListener("click", showWelcomeGate);
+    }
 
     function loadItems(key) {
       try {
@@ -586,7 +607,9 @@
     }
 
     function saveItems(key, items) {
-      localStorage.setItem(key, JSON.stringify(items));
+      try {
+        localStorage.setItem(key, JSON.stringify(items));
+      } catch (_) {}
     }
 
     function escapeHtml(str) {
@@ -675,19 +698,57 @@
       statusMsg.textContent = "پێزانین هاتە ڕەدکرن.";
     };
 
-    btnYes.addEventListener("click", () => {
-      formBox.classList.add("show");
-      statusMsg.textContent = "فەرموو، زانیاریێن خۆ و پێزانینا مێژوویا کوردی تژی بکە.";
-      fullNameEl.focus();
-    });
+    if (btnYes) {
+      btnYes.addEventListener("click", () => {
+        formBox.classList.add("show");
+        statusMsg.textContent = "فەرموو، زانیاریێن خۆ و پێزانینا مێژوویا کوردی تژی بکە.";
+        fullNameEl.focus();
+      });
+    }
 
-    btnNo.addEventListener("click", () => {
-      formBox.classList.remove("show");
-      statusMsg.textContent = "باشە، تو دشێی د بەشێ دووێ دا پێزانینێن مێژوویا کوردی بخوینی.";
-    });
+    if (btnNo) {
+      btnNo.addEventListener("click", () => {
+        formBox.classList.remove("show");
+        statusMsg.textContent = "باشە، تو دشێی د بەشێ دووێ دا پێزانینێن مێژوویا کوردی بخوینی.";
+      });
+    }
 
-    btnSubmit.addEventListener("click", () => {
-      const name = fullNameEl.value.trim();
-      const email = emailEl.value.trim();
-      const age = ageEl.value.trim();
-      const country = country
+    if (btnSubmit) {
+      btnSubmit.addEventListener("click", () => {
+        const name = fullNameEl.value.trim();
+        const email = emailEl.value.trim();
+        const age = ageEl.value.trim();
+        const country = countryEl.value.trim();
+        const city = cityEl.value.trim();
+        const title = titleEl.value.trim();
+        const text = infoTextEl.value.trim();
+
+        if (!name || !email || !age || !country || !city || !text) {
+          statusMsg.textContent = "هیڤییە ناڤ، ئیمێل، ژی، دەولەت، باژێر و پێزانینێ هەمیان بنڤیسە.";
+          return;
+        }
+
+        const pending = loadItems(PENDING_KEY);
+        pending.unshift({
+          id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+          name,
+          email,
+          age,
+          country,
+          city,
+          title,
+          text
+        });
+
+        saveItems(PENDING_KEY, pending);
+        titleEl.value = "";
+        infoTextEl.value = "";
+        renderAll();
+        statusMsg.textContent = "پێزانین هاتە فرێکرن؛ هەر گاڤا د گروپی دا پەسەند بکەی دێ ل لایێ دی دەرکەڤیت.";
+      });
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
