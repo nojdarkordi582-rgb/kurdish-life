@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ژیانا کوردی — مێژوویا کوردی | نوژدار دژوار دۆسکی</title>
   <style>
-    * {  .btn-admin-add {
-    background: #f6c445;
-    color: #141712;
-    display: none;
-    }
-      
+      * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    .btn-admin-add {
+      background: #f6c445;
+      color: #141712;
+      display: none;
+    }
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: linear-gradient(135deg, #0e1613 0%, #192822 100%);
@@ -801,7 +801,34 @@
     if (localStorage.getItem("kurdish_life_admin_mode") === "yes") {
       adminBtn.style.display = "inline-block";
     }
-  })();
+  })()؛
+        (function setupSecretAdminUnlock() {
+      const creatorTag = document.querySelector(".creator-tag");
+      const adminBtn = document.getElementById("btnAdminAdd");
+      if (!creatorTag || !adminBtn) return;
+
+      let tapCount = 0;
+      let lastTapTime = 0;
+
+      creatorTag.style.cursor = "pointer";
+      creatorTag.addEventListener("click", function () {
+        const now = Date.now();
+        if (now - lastTapTime > 2500) {
+          tapCount = 0;
+        }
+        lastTapTime = now;
+        tapCount += 1;
+
+        if (tapCount >= 5) {
+          tapCount = 0;
+          localStorage.setItem("kurdish_life_admin_mode", "yes");
+          adminBtn.style.display = "inline-block";
+          if (statusMsg) {
+            statusMsg.textContent = "دۆخێ تایبەت ب تە ڤە هاتە چالاککرن و دوگمەیا زێدەکرنێ خویا بوو.";
+          }
+        }
+      });
+    })();
   </script>
 </body>
 </html>
