@@ -13,243 +13,269 @@
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: linear-gradient(135deg, #0e1613 0%, #192822 100%);
-      color: #f3f7f5;
+      background: #070b12;
+      color: #f1f5f9;
       min-height: 100vh;
-      padding: 18px;
       line-height: 1.75;
     }
 
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    header {
+    .newspaper-top {
+      background: #0b1320;
+      border-bottom: 3px solid #1d9bf0;
+      padding: 26px 18px 28px;
       text-align: center;
-      margin-bottom: 22px;
-      padding: 22px 20px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px;
     }
 
-    .creator-tag {
-      display: inline-block;
-      font-size: 0.85rem;
+    .newspaper-top h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #60a5fa;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .creator-line {
+      font-size: 1.02rem;
       font-weight: 700;
-      color: #f9d67a;
-      background: rgba(246, 196, 69, 0.15);
-      border: 1px solid rgba(246, 196, 69, 0.4);
-      padding: 4px 14px;
-      border-radius: 999px;
+      color: #4ade80;
       margin-bottom: 8px;
       cursor: pointer;
+      display: inline-block;
     }
 
-    header h1 {
-      font-size: 1.75rem;
-      color: #f6c445;
-      margin-bottom: 6px;
+    .newspaper-subtitle {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      margin-bottom: 18px;
     }
 
-    header p {
-      color: #d2dcd6;
-      font-size: 0.96rem;
-    }
-
-    .nav-links {
+    .top-actions {
       display: flex;
       justify-content: center;
+      align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-top: 14px;
     }
 
-    .nav-links a,
-    button.action-btn {
-      color: #f3f7f5;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.93rem;
-      padding: 9px 15px;
-      border-radius: 10px;
+    .btn-send-article {
+      background: #1da1f2;
+      color: #ffffff;
       border: none;
-      cursor: pointer;
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 700;
       font-family: inherit;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(29, 161, 242, 0.28);
+      transition: transform 0.12s ease, background 0.15s ease;
     }
 
-    .nav-links a {
-      color: #6ee7b7;
-      background: rgba(110, 231, 183, 0.08);
-      border: 1px solid rgba(110, 231, 183, 0.25);
+    .btn-send-article:hover {
+      background: #168bd4;
     }
 
-    button.action-btn:active {
+    .btn-send-article:active {
       transform: scale(0.98);
     }
 
-    .btn-write {
-      background: #38bdf8;
-      color: #081822;
-    }
-
-    .btn-admin-add {
+    .btn-admin-publish {
       background: #f6c445;
-      color: #141712;
+      color: #111827;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
       display: none;
     }
 
-    .btn-approve {
-      background: #22c55e;
-      color: #09180e;
+    .back-link {
+      color: #93c5fd;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(147, 197, 253, 0.08);
+      border: 1px solid rgba(147, 197, 253, 0.22);
     }
 
-    .btn-reject {
-      background: rgba(239, 68, 68, 0.2);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.38);
+    .container {
+      max-width: 920px;
+      margin: 24px auto;
+      padding: 0 16px 36px;
     }
 
-    .panel {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px;
+    .card {
+      background: #0f1726;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
       padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
     }
 
     .form-box {
       display: none;
-      margin-top: 12px;
     }
 
     .form-box.show {
       display: block;
     }
 
+    .card h2 {
+      font-size: 1.25rem;
+      color: #60a5fa;
+      margin-bottom: 14px;
+    }
+
     .two-cols {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 12px;
     }
 
     @media (max-width: 560px) {
       .two-cols {
         grid-template-columns: 1fr;
       }
+      .newspaper-top h1 {
+        font-size: 1.7rem;
+      }
     }
 
     label {
       display: block;
+      font-size: 0.9rem;
+      color: #cbd5e1;
       margin-bottom: 5px;
-      font-size: 0.88rem;
-      color: #dce6e0;
     }
 
     input,
     textarea {
       width: 100%;
-      background: rgba(9, 14, 12, 0.82);
+      background: #080d16;
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(148, 163, 184, 0.28);
       border-radius: 10px;
       padding: 10px 12px;
       font-family: inherit;
       font-size: 0.95rem;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     textarea {
-      min-height: 110px;
+      min-height: 115px;
       resize: vertical;
     }
 
+    .btn-submit {
+      background: #22c55e;
+      color: #07140b;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-approve {
+      background: #22c55e;
+      color: #07140b;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-reject {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
     .status-msg {
-      margin-top: 8px;
       font-size: 0.9rem;
       color: #86efac;
+      margin-top: 8px;
       min-height: 22px;
     }
 
-    .section-title {
-      font-size: 1.25rem;
-      color: #f6c445;
-      margin-bottom: 14px;
-    }
-
-    .article-card {
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    .article-item {
+      background: #0a101b;
+      border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 14px;
       padding: 16px;
       margin-bottom: 14px;
     }
 
-    .article-card h3 {
-      color: #f6c445;
+    .article-item h3 {
+      color: #60a5fa;
       font-size: 1.12rem;
       margin-bottom: 6px;
     }
 
     .article-meta {
+      color: #94a3b8;
       font-size: 0.84rem;
-      color: #cbd5e1;
       margin-bottom: 10px;
     }
 
     .article-body {
       white-space: pre-wrap;
-      color: #f3f7f5;
-    }
-
-    .pending-box {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .pending-box h3 {
-      font-size: 1.02rem;
-      color: #f9d67a;
-      margin-bottom: 10px;
+      color: #e2e8f0;
     }
 
     .btn-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
-    footer {
-      text-align: center;
-      margin-top: 24px;
-      padding: 14px;
-      color: #b7c4bd;
-      font-size: 0.9rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    .pending-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .pending-section h3 {
+      font-size: 1rem;
+      color: #fbbf24;
+      margin-bottom: 10px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="creator-tag" id="creatorTag">دروستکەرێ بەرنامەی: نوژدار دژوار دۆسکی</div>
-      <h1>ڕۆژناما ژیانا کوردی</h1>
-      <p>دەنگ و زانیاری و نڤیسینێن کوردی ژ هەر جهان</p>
-      <div class="nav-links">
-        <a href="index.html">→ ڤەگەڕیان بۆ پەڕەیێ مێژوویا کوردی (index.html)</a>
-        <button type="button" class="action-btn btn-write" id="btnToggleArticleForm">هنارتنا بابەتی</button>
-        <button type="button" class="action-btn btn-admin-add" id="btnAdminPublish">بەلاڤکرنا ڕاستەوخۆ (تایبەت ب من)</button>
-      </div>
-    </header>
+  <header class="newspaper-top">
+    <h1>ڕۆژناما ژیانا کوردی</h1>
+    <div class="creator-line" id="creatorTag">دروستکەرێ ڤی پروگرامی (نوژدار دژوار دۆسکی)</div>
+    <p class="newspaper-subtitle">دەنگ و زانیاری و نڤیسینێن کوردی ژ هەر جهان</p>
+    <div class="top-actions">
+      <button type="button" class="btn-send-article" id="btnOpenForm">هنارتنا بابەتی</button>
+      <button type="button" class="btn-admin-publish" id="btnAdminPublish">بەلاڤکرنا ڕاستەوخۆ (تایبەت ب من)</button>
+      <a href="index.html" class="back-link">→ مێژوویا کوردی</a>
+    </div>
+  </header>
 
-    <section class="panel" id="articleFormPanel">
+  <main class="container">
+    <section class="card">
       <form class="form-box" id="articleForm">
-        <h2 class="section-title">هنارتنا بابەتەکێ نوو بۆ ڕۆژنامێ</h2>
+        <h2>هنارتنا بابەتەکێ نوو بۆ ڕۆژنامێ</h2>
         <div class="two-cols">
           <div>
             <label for="writerName">ناڤێ نڤیسەری:</label>
@@ -271,39 +297,35 @@
           <textarea id="articleContent" placeholder="بابەتێ خۆ ل ڤێرێ بنڤیسە..." required></textarea>
         </div>
 
-        <button type="submit" class="action-btn btn-write">فرێ بکە بۆ ڕۆژنامێ</button>
+        <button type="submit" class="btn-submit">فرێ بکە بۆ پەسەندکرنێ</button>
       </form>
 
       <p class="status-msg" id="statusMsg"></p>
 
-      <div class="pending-box">
+      <div class="pending-section">
         <h3>بابەتێن فرێکری (چاڤەڕێی پەسەندکرنێ)</h3>
-        <div id="pendingArticles"></div>
+        <div id="pendingList"></div>
       </div>
     </section>
 
-    <section class="panel">
-      <h2 class="section-title">بابەتێن بەلاڤکری د ڕۆژنامێ دا</h2>
-      <div id="publishedArticles">
-        <p style="color:#cbd5e1;">بارکرنا بابەتان ژ Firestoreـێ...</p>
+    <section class="card">
+      <h2>بابەتێن بەلاڤکری د ڕۆژنامێ دا</h2>
+      <div id="publishedList">
+        <p style="color:#94a3b8;">بارکرنا بابەتان ژ Firestoreـێ...</p>
       </div>
     </section>
-
-    <footer>
-      ڕۆژناما ژیانا کوردی — دروستکەرێ بەرنامەی: نوژدار دژوار دۆسکی
-    </footer>
-  </div>
+  </main>
 
   <script>
-    (function setupArticleFormToggle() {
-      const btn = document.getElementById("btnToggleArticleForm");
+    (function () {
+      const btn = document.getElementById("btnOpenForm");
       const form = document.getElementById("articleForm");
-      const nameInput = document.getElementById("writerName");
+      const writerInput = document.getElementById("writerName");
       if (!btn || !form) return;
       btn.addEventListener("click", function () {
         form.classList.toggle("show");
-        if (form.classList.contains("show") && nameInput) {
-          nameInput.focus();
+        if (form.classList.contains("show") && writerInput) {
+          writerInput.focus();
         }
       });
     })();
@@ -321,8 +343,8 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-    const PENDING_KEY = "kurdish_life_newspaper_pending_v1";
-    const PUBLISHED_KEY = "kurdish_life_newspaper_published_v1";
+    const PENDING_KEY = "kurdish_life_news_pending_v2";
+    const PUBLISHED_KEY = "kurdish_life_news_published_v2";
     const FORMSPREE_URL = "https://formspree.io/f/mbgygnjk";
 
     const firebaseConfig = {
@@ -341,15 +363,15 @@
 
     const articleForm = document.getElementById("articleForm");
     const statusMsg = document.getElementById("statusMsg");
-    const pendingArticlesEl = document.getElementById("pendingArticles");
-    const publishedArticlesEl = document.getElementById("publishedArticles");
+    const pendingListEl = document.getElementById("pendingList");
+    const publishedListEl = document.getElementById("publishedList");
 
     const writerNameEl = document.getElementById("writerName");
     const writerCityEl = document.getElementById("writerCity");
     const articleTitleEl = document.getElementById("articleTitle");
     const articleContentEl = document.getElementById("articleContent");
 
-    let liveArticles = [];
+    let publishedItems = [];
 
     function loadLocal(key) {
       try {
@@ -373,12 +395,12 @@
         .replace(/"/g, "&quot;");
     }
 
-    async function publishToFirestore(article) {
+    async function publishArticle(item) {
       await addDoc(articlesCol, {
-        author: article.author,
-        city: article.city,
-        title: article.title,
-        content: article.content,
+        author: item.author,
+        city: item.city,
+        title: item.title,
+        content: item.content,
         createdAt: serverTimestamp()
       });
     }
@@ -387,18 +409,18 @@
       const pending = loadLocal(PENDING_KEY);
 
       if (!pending.length) {
-        pendingArticlesEl.innerHTML = "<p style='color:#cbd5e1;font-size:0.9rem;'>نھا هیچ بابەتەکا چاڤەڕێی پەسەندکرنێ نینە.</p>";
+        pendingListEl.innerHTML = "<p style='color:#94a3b8;font-size:0.9rem;'>نھا هیچ بابەتەکا چاڤەڕێی پەسەندکرنێ نینە.</p>";
       } else {
-        pendingArticlesEl.innerHTML = pending
+        pendingListEl.innerHTML = pending
           .map(
             (item) => `
-          <div class="article-card">
+          <div class="article-item">
             <div class="article-meta">نڤیسەر: ${escapeHtml(item.author)} | باژێر: ${escapeHtml(item.city)}</div>
             <h3>${escapeHtml(item.title)}</h3>
             <div class="article-body">${escapeHtml(item.content)}</div>
             <div class="btn-row">
-              <button type="button" class="action-btn btn-approve" onclick="approveArticle('${item.id}')">پەسەند و بەلاڤ بکە</button>
-              <button type="button" class="action-btn btn-reject" onclick="rejectArticle('${item.id}')">ڕەد بکە</button>
+              <button type="button" class="btn-approve" onclick="approveArticle('${item.id}')">پەسەند و بەلاڤ بکە</button>
+              <button type="button" class="btn-reject" onclick="rejectArticle('${item.id}')">ڕەد بکە</button>
             </div>
           </div>
         `
@@ -406,13 +428,13 @@
           .join("");
       }
 
-      if (!liveArticles.length) {
-        publishedArticlesEl.innerHTML = "<p style='color:#cbd5e1;'>هێشتا هیچ بابەتەک نەهاتیە بەلاڤکرن.</p>";
+      if (!publishedItems.length) {
+        publishedListEl.innerHTML = "<p style='color:#94a3b8;'>هێشتا هیچ بابەتەک نەهاتیە بەلاڤکرن.</p>";
       } else {
-        publishedArticlesEl.innerHTML = liveArticles
+        publishedListEl.innerHTML = publishedItems
           .map(
             (item) => `
-          <div class="article-card">
+          <div class="article-item">
             <div class="article-meta">نڤیسەر: ${escapeHtml(item.author)} | باژێر: ${escapeHtml(item.city)}</div>
             <h3>${escapeHtml(item.title)}</h3>
             <div class="article-body">${escapeHtml(item.content)}</div>
@@ -433,7 +455,7 @@
       renderAll();
 
       try {
-        await publishToFirestore(target);
+        await publishArticle(target);
         statusMsg.textContent = "بابەت ب سەرکەفتی د ڕۆژنامێ (Firestore) دا هاتە بەلاڤکرن.";
       } catch (err) {
         statusMsg.textContent = "خەلەتی د بەلاڤکرنا Firestore دا چێبوو: " + err.message;
@@ -520,7 +542,7 @@
 
         statusMsg.textContent = "خەریکە د Firestoreـێ دا بەلاڤ دکەت...";
         try {
-          await publishToFirestore({ author, city, title, content });
+          await publishArticle({ author, city, title, content });
           articleTitleEl.value = "";
           articleContentEl.value = "";
           statusMsg.textContent = "بابەت ب سەرکەفتی د ڕۆژنامێ دا هاتە بەلاڤکرن.";
@@ -547,7 +569,7 @@
       });
     }
 
-    liveArticles = loadLocal(PUBLISHED_KEY);
+    publishedItems = loadLocal(PUBLISHED_KEY);
     renderAll();
 
     const q = query(articlesCol, orderBy("createdAt", "desc"));
@@ -558,7 +580,7 @@
         snap.forEach((docSnap) => {
           list.push({ id: docSnap.id, ...docSnap.data() });
         });
-        liveArticles = list;
+        publishedItems = list;
         saveLocal(PUBLISHED_KEY, list);
         renderAll();
       },
