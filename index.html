@@ -520,6 +520,11 @@
     const APPROVED_KEY = "kurdish_life_approved_v1";
     const FORMSPREE_URL = "https://formspree.io/f/mbgygnjk";
 
+    // زانیاریێن JSONBin.io یێن تە
+    const JSONBIN_BIN_ID = "6b1edb8f9ae09061bbac2bae";
+    const JSONBIN_MASTER_KEY = "$2a$10$gs6Bpi09my.XimAPjTgV.uO8pwmSqVslQNvrWyryVWiLxphHQ.RcG";
+    const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
+
     const formBox = document.getElementById("formBox");
     const statusMsg = document.getElementById("statusMsg");
     const pendingList = document.getElementById("pendingList");
@@ -532,6 +537,8 @@
     const cityEl = document.getElementById("city");
     const titleEl = document.getElementById("title");
     const infoTextEl = document.getElementById("infoText");
+
+    let globalApprovedItems = [];
 
     function openPages() {
       const gate = document.getElementById("welcomeGate");
@@ -624,9 +631,60 @@
         .replace(/"/g, "&quot;");
     }
 
+    async function fetchGlobalApproved() {
+      if (!JSONBIN_BIN_ID || JSONBIN_BIN_ID === "YOUR_BIN_ID") {
+        globalApprovedItems = loadItems(APPROVED_KEY);
+        renderAll();
+        return;
+      }
+
+      try {
+        const res = await fetch(`${JSONBIN_URL}/latest`, {
+          headers: {
+            "X-Master-Key": JSONBIN_MASTER_KEY
+          }
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.record)) {
+            globalApprovedItems = data.record;
+          } else if (data.record && Array.isArray(data.record.items)) {
+            globalApprovedItems = data.record.items;
+          } else {
+            globalApprovedItems = [];
+          }
+          saveItems(APPROVED_KEY, globalApprovedItems);
+        } else {
+          globalApprovedItems = loadItems(APPROVED_KEY);
+        }
+      } catch (_) {
+        globalApprovedItems = loadItems(APPROVED_KEY);
+      }
+      renderAll();
+    }
+
+    async function saveGlobalApproved(items) {
+      if (!JSONBIN_BIN_ID || JSONBIN_BIN_ID === "YOUR_BIN_ID") {
+        throw new Error("Bin ID نەهاتییە دانان");
+      }
+
+      const res = await fetch(JSONBIN_URL, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Master-Key": JSONBIN_MASTER_KEY
+        },
+        body: JSON.stringify({ items })
+      });
+
+      if (!res.ok) {
+        throw new Error(`کۆدی ${res.status}`);
+      }
+    }
+
     function renderAll() {
       const pending = loadItems(PENDING_KEY);
-      const approved = loadItems(APPROVED_KEY);
+      const approved = globalApprovedItems.length ? globalApprovedItems : loadItems(APPROVED_KEY);
 
       if (!pending.length) {
         pendingList.innerHTML = "<p style='color:#cbd5e1;font-size:0.9rem;'>نھا هیچ پێزانینەکا نەپەسەندکری د گروپی دا نینە.</p>";
@@ -643,7 +701,7 @@
             </div>
             <h4 style="color:#f6c445;margin-bottom:4px;">${escapeHtml(item.title || "پێزانینا مێژوویا کوردی")}</h4>
             <p style="margin-bottom:10px;">${escapeHtml(item.text)}</p>
-            <div class="btn-row" style="margin-bottom:0;">
+                        <div class="btn-row" style="margin-bottom:0;">
               <button type="button" class="action-btn btn-approve" onclick="approveItem('${item.id}')">پەسەند بکە د گروپی دا</button>
               <button type="button" class="action-btn btn-reject" onclick="rejectItem('${item.id}')">ڕەد بکە</button>
             </div>
@@ -677,23 +735,23 @@
 
     function approveItem(id) {
       const pending = loadItems(PENDING_KEY);
-      const approved = loadItems(APPROVED_KEY);
       const target = pending.find((x) => x.id === id);
       if (!target) return;
 
       const remaining = pending.filter((x) => x.id !== id);
-      approved.unshift(target);
-
       saveItems(PENDING_KEY, remaining);
-      saveItems(APPROVED_KEY, approved);
+
+      globalApprovedItems.unshift(target);
+      saveItems(APPROVED_KEY, globalApprovedItems);
       renderAll();
-      statusMsg.textContent = "پێزانین د گروپی دا هاتە پەسەندکرن و ب ناڤێ نڤیسەری ل لایێ دی خویا بوو.";
+      saveGlobalApproved(globalApprovedItems).catch(() => {});
+      statusMsg.textContent = "پێزانین د گروپی دا هاتە پەسەندکرن و ل لایێ دی خویا بوو.";
     }
 
     function rejectItem(id) {
       const pending = loadItems(PENDING_KEY).filter((x) => x.id !== id);
       saveItems(PENDING_KEY, pending);
-       renderAll();
+      renderAll();
       statusMsg.textContent = "پێزانین هاتە ڕەدکرن.";
     }
 
@@ -762,7 +820,7 @@
       }
     }
 
-    function addByButton() {
+    async function addByButton() {
       const name = fullNameEl.value.trim();
       const email = emailEl.value.trim();
       const age = ageEl.value.trim();
@@ -776,8 +834,7 @@
         return;
       }
 
-      const approved = loadItems(APPROVED_KEY);
-      approved.unshift({
+      const newItem = {
         id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
         name,
         email,
@@ -786,13 +843,23 @@
         city,
         title,
         text
-      });
+      };
 
-      saveItems(APPROVED_KEY, approved);
-      titleEl.value = "";
-      infoTextEl.value = "";
-      renderAll();
-      statusMsg.textContent = "پێزانین ب دوگمەکێ بێی پەسەندکرن د بەشێ دووێ دا هاتە زێدەکرن.";
+      statusMsg.textContent = "خەریکە بۆ هەمی مۆبایلا پاشەکەفت دکەت...";
+
+      try {
+        const baseList = globalApprovedItems.length ? globalApprovedItems : loadItems(APPROVED_KEY);
+        const updated = [newItem, ...baseList];
+        await saveGlobalApproved(updated);
+        globalApprovedItems = updated;
+        saveItems(APPROVED_KEY, updated);
+        titleEl.value = "";
+        infoTextEl.value = "";
+        renderAll();
+        statusMsg.textContent = "پێزانین ب سەرکەفتوویی هاتە زێدەکرن و ل دەڤ هەمی خەلکی دیار بوو.";
+      } catch (err) {
+        statusMsg.textContent = "خەلەتی د پاشەکەفتکرنا ئۆنلاین دا چێبوو: " + err.message;
+      }
     }
 
     (function initAdminButton() {
@@ -829,5 +896,7 @@
     })();
 
     bindWelcomeButton();
-    renderAll();
+    fetchGlobalApproved();
   </script>
+</body>
+</html>
