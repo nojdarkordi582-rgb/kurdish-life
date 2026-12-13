@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ژیانا کوردی — مێژوویا کوردی |دروستکەرێ بەرنامەی| نۆژدار دژوار دۆسکی</title>
+  <title>ژیانا کوردی — مێژوویا کوردی | نوژدار دژوار دۆسکی</title>
   <style>
     * {
       box-sizing: border-box;
@@ -305,4 +305,389 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 10px;
       padding: 10px 12px;
-      font-
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #86efac;
+      min-height: 22px;
+    }
+
+    .group-queue {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .group-queue h3 {
+      font-size: 1.05rem;
+      color: #f9d67a;
+      margin-bottom: 10px;
+    }
+
+    .pending-item {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(246, 196, 69, 0.28);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .pending-meta {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .history-card,
+    .approved-card {
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+
+    .approved-card {
+      background: rgba(34, 197, 94, 0.1);
+      border-color: rgba(74, 222, 128, 0.42);
+    }
+
+    .sender-banner {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+
+    .email-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .history-card h3,
+    .approved-card h3 {
+      color: #f6c445;
+      font-size: 1.06rem;
+      margin-bottom: 6px;
+    }
+
+    .approved-card h3 {
+      color: #86efac;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      padding: 14px;
+      color: #b7c4bd;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <!-- دەستپێکا بەرنامەی ب بخێرهاتنا مێهڤانان -->
+  <div class="welcome-gate" id="welcomeGate" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <div class="welcome-badge">دروستکەرێ بەرنامەی: نوژدار دژوار دۆسکی — ژیانا کوردی</div>
+      <h2 id="welcomeTitle">بخێرهاتن بۆ بەرنامەیێ مێژوویا کوردی</h2>
+      <p>
+        ئەڤ بەرنامە ب دەستێ نوژدار دژوار دۆسکی هاتییە چێکرن. دەستێ خۆ ل دوگمەیا ل خوارێ بدە دا بچییە ناڤ پەڕێن بەرنامەی.
+      </p>
+      <button type="button" class="btn-welcome" id="btnWelcomeEnter">
+        توو بخێر هاتی بوو بەرنامەیێ مێژویا کوردی
+      </button>
+    </div>
+  </div>
+
+  <!-- پەڕێن سەرەکی یێن بەرنامەی پشتی داگرتنا دوگمەیا بخێرهاتنێ -->
+  <div class="app-main-wrap locked" id="appMainWrap">
+    <div class="container">
+      <header>
+        <div class="creator-tag">دروستکەرێ بەرنامەی: نوژدار دژوار دۆسکی</div>
+        <h1>ژیانا کوردی — مێژوویا کوردی</h1>
+        <p>بەشێ ئێکێ بۆ پرسیار و فرێکرنا پێزانینان، و بەشێ دووێ ژی بۆ پێزانینێن مێژوویا کوردی پشتی پەسەندکرنێ د گروپی دا</p>
+        <div class="nav-links">
+          <a href="newspaper.html">چوون بۆ پەڕەیێ ڕۆژنامەیی (newspaper.html) ←</a>
+          <button type="button" class="btn-reopen-welcome" id="btnReopenWelcome">پەیاما بخێرهاتنێ نیشان بدە</button>
+        </div>
+      </header>
+
+      <main class="split-grid">
+        <!-- بەشێ ئێکێ: پرسیار، فرێکرنا زانیاریێن کەسی و پێزانینێ، و پەسەندکرن د گروپی دا -->
+        <section class="panel panel-ask" aria-label="بەشێ پرسیار و فرێکرنێ">
+          <span class="panel-badge">بەشێ ئێکێ</span>
+          <h2>پرسیار و فرێکرنا پێزانینێ</h2>
+
+          <div class="question-box">
+            ئەرێ تە دڤێت توو پێزانینەکێ دەربارەی مێژوویا کوردی بنڤێسی؟
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="action-btn btn-yes" id="btnYes">بەلێ، دێ نڤیسم</button>
+            <button type="button" class="action-btn btn-no" id="btnNo">نەخێر، دێ هەر دخوینم</button>
+          </div>
+
+          <div class="form-box" id="formBox">
+            <div class="two-cols">
+              <div>
+                <label for="fullName">ناڤێ تە:</label>
+                <input type="text" id="fullName" placeholder="ناڤێ تە یێ تەمام" required />
+              </div>
+              <div>
+                <label for="email">ئیمێلێ تە:</label>
+                <input type="email" id="email" placeholder="example@email.com" required />
+              </div>
+            </div>
+
+            <div class="two-cols">
+              <div>
+                <label for="age">ژیێ تە:</label>
+                <input type="number" id="age" min="5" max="120" placeholder="بۆ نموونە: 17" required />
+              </div>
+              <div>
+                <label for="country">دەولەت:</label>
+                <input type="text" id="country" placeholder="بۆ نموونە: عێراق" required />
+              </div>
+            </div>
+
+            <div>
+              <label for="city">باژێر:</label>
+              <input type="text" id="city" placeholder="بۆ نموونە: دهۆک" required />
+            </div>
+
+            <div>
+              <label for="title">سەردێڕێ پێزانینا مێژوویا کوردی:</label>
+              <input type="text" id="title" placeholder="بۆ نموونە: میرنشینا بادینان یان کەلەپورێ کوردی" />
+            </div>
+
+            <div>
+              <label for="infoText">پێزانینا خۆ دەربارەی مێژوویا کوردی بنڤیسە:</label>
+              <textarea id="infoText" placeholder="ل ڤێرێ پێزانینا خۆ بنڤیسە..."></textarea>
+            </div>
+
+            <button type="button" class="action-btn btn-submit" id="btnSubmit">فرێ بکە بۆ پەسەندکرنێ د گروپی دا</button>
+          </div>
+
+          <p class="status-msg" id="statusMsg"></p>
+
+          <div class="group-queue">
+            <h3>پێزانینێن فرێکری (چاڤەڕێی پەسەندکرنێ د گروپی دا)</h3>
+            <div id="pendingList"></div>
+          </div>
+        </section>
+
+        <!-- بەشێ دووێ: پێزانین دەربارەی مێژوویا کوردی -->
+        <section class="panel panel-info" aria-label="بەشێ پێزانینێن مێژوویا کوردی">
+          <span class="panel-badge">بەشێ دووێ</span>
+          <h2>پێزانین دەربارەی مێژوویا کوردی</h2>
+
+          <div class="history-card">
+            <h3>ڕەگ و مێژوویا کۆن</h3>
+            <p>
+              مللەتێ کورد ئێک ژ مللەتێن کەڤنار یێن ڕۆژهەڵاتا ناڤینە کو د درێژاهیا سەدسالان دا ل دەڤەرێن چیایی یێن کوردستانێ ژیایە و خودان مێژوو، زمان، ئاواز و دابونەریتێن تایبەت ب خۆ ڤەیە.
+            </p>
+          </div>
+
+          <div class="history-card">
+            <h3>میرنشین، ئەدەب و کەلەپورێ کوردی</h3>
+            <p>
+              د قۆناغێن جودا دا میرنشینێن کوردی وەک بادینان، سۆران، بابان، ئەردەڵان و بۆتان ڕۆڵەکێ بەرچاڤ هەبوویە، و ل گەل وێ ژی ئەدەب، هەلبەستا کلاسیک و فۆلکلۆر ب ڕێکا هەلبەستڤان و دەنگبێژان هاتییە پاراستن و پێشخستن.
+            </p>
+          </div>
+
+          <div id="approvedList"></div>
+        </section>
+      </main>
+
+      <footer>
+        پڕۆژەیێ ژیانا کوردی (Kurdish Life) — دروستکەرێ بەرنامەی: نوژدار دژوار دۆسکی
+      </footer>
+    </div>
+  </div>
+
+  <!-- SVG ئایکۆنا ئیمێلی -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+    </symbol>
+  </svg>
+
+  <script>
+    const PENDING_KEY = "kurdish_life_pending_v1";
+    const APPROVED_KEY = "kurdish_life_approved_v1";
+
+    const welcomeGate = document.getElementById("welcomeGate");
+    const appMainWrap = document.getElementById("appMainWrap");
+    const btnWelcomeEnter = document.getElementById("btnWelcomeEnter");
+    const btnReopenWelcome = document.getElementById("btnReopenWelcome");
+
+    const btnYes = document.getElementById("btnYes");
+    const btnNo = document.getElementById("btnNo");
+    const formBox = document.getElementById("formBox");
+    const btnSubmit = document.getElementById("btnSubmit");
+    const statusMsg = document.getElementById("statusMsg");
+    const pendingList = document.getElementById("pendingList");
+    const approvedList = document.getElementById("approvedList");
+
+    const fullNameEl = document.getElementById("fullName");
+    const emailEl = document.getElementById("email");
+    const ageEl = document.getElementById("age");
+    const countryEl = document.getElementById("country");
+    const cityEl = document.getElementById("city");
+    const titleEl = document.getElementById("title");
+    const infoTextEl = document.getElementById("infoText");
+
+    function openPages() {
+      welcomeGate.classList.add("hidden");
+      appMainWrap.classList.remove("locked");
+    }
+
+    function showWelcomeGate() {
+      appMainWrap.classList.add("locked");
+      welcomeGate.classList.remove("hidden");
+    }
+
+    btnWelcomeEnter.addEventListener("click", openPages);
+    btnReopenWelcome.addEventListener("click", showWelcomeGate);
+
+    function loadItems(key) {
+      try {
+        return JSON.parse(localStorage.getItem(key) || "[]");
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveItems(key, items) {
+      localStorage.setItem(key, JSON.stringify(items));
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      const pending = loadItems(PENDING_KEY);
+      const approved = loadItems(APPROVED_KEY);
+
+      if (!pending.length) {
+        pendingList.innerHTML = "<p style='color:#cbd5e1;font-size:0.9rem;'>نھا هیچ پێزانینەکا نەپەسەندکری د گروپی دا نینە.</p>";
+      } else {
+        pendingList.innerHTML = pending
+          .map(
+            (item) => `
+          <div class="pending-item">
+            <div class="pending-meta">
+              <strong>ناڤ:</strong> ${escapeHtml(item.name)} |
+              <strong>ئیمێل:</strong> <span dir="ltr">${escapeHtml(item.email)}</span> |
+              <strong>ژی:</strong> ${escapeHtml(item.age)} |
+              <strong>دەولەت:</strong> ${escapeHtml(item.country)} |
+              <strong>باژێر:</strong> ${escapeHtml(item.city)}
+            </div>
+            <h4 style="color:#f6c445;margin-bottom:4px;">${escapeHtml(item.title || "پێزانینا مێژوویا کوردی")}</h4>
+            <p style="margin-bottom:10px;">${escapeHtml(item.text)}</p>
+            <div class="btn-row" style="margin-bottom:0;">
+              <button type="button" class="action-btn btn-approve" onclick="approveItem('${item.id}')">پەسەند بکە د گروپی دا</button>
+              <button type="button" class="action-btn btn-reject" onclick="rejectItem('${item.id}')">ڕەد بکە</button>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      if (!approved.length) {
+        approvedList.innerHTML = "";
+      } else {
+        approvedList.innerHTML = approved
+          .map(
+            (item) => `
+          <div class="approved-card">
+            <div class="sender-banner">
+              <span><strong>ناڤ:</strong> ${escapeHtml(item.name)}</span>
+              <span class="email-badge">
+                <svg width="14" height="14" aria-hidden="true"><use href="#icon-mail"></use></svg>
+                ${escapeHtml(item.email)}
+              </span>
+              <span><strong>ژی:</strong> ${escapeHtml(item.age)}</span>
+              <span><strong>دەولەت:</strong> ${escapeHtml(item.country)}</span>
+              <span><strong>باژێر:</strong> ${escapeHtml(item.city)}</span>
+            </div>
+            <h3>${escapeHtml(item.title || "پێزانینا پەسەندکری دەربارەی مێژوویا کوردی")}</h3>
+            <p>${escapeHtml(item.text)}</p>
+          </div>
+        `
+          )
+          .join("");
+      }
+    }
+
+    window.approveItem = function (id) {
+      const pending = loadItems(PENDING_KEY);
+      const approved = loadItems(APPROVED_KEY);
+      const target = pending.find((x) => x.id === id);
+      if (!target) return;
+
+      const remaining = pending.filter((x) => x.id !== id);
+      approved.unshift(target);
+
+      saveItems(PENDING_KEY, remaining);
+      saveItems(APPROVED_KEY, approved);
+      renderAll();
+      statusMsg.textContent = "پێزانین د گروپی دا هاتە پەسەندکرن و ب ناڤ و ئیمێلێ نڤیسەری ل لایێ دی خویا بوو.";
+    };
+
+    window.rejectItem = function (id) {
+      const pending = loadItems(PENDING_KEY).filter((x) => x.id !== id);
+      saveItems(PENDING_KEY, pending);
+      renderAll();
+      statusMsg.textContent = "پێزانین هاتە ڕەدکرن.";
+    };
+
+    btnYes.addEventListener("click", () => {
+      formBox.classList.add("show");
+      statusMsg.textContent = "فەرموو، زانیاریێن خۆ و پێزانینا مێژوویا کوردی تژی بکە.";
+      fullNameEl.focus();
+    });
+
+    btnNo.addEventListener("click", () => {
+      formBox.classList.remove("show");
+      statusMsg.textContent = "باشە، تو دشێی د بەشێ دووێ دا پێزانینێن مێژوویا کوردی بخوینی.";
+    });
+
+    btnSubmit.addEventListener("click", () => {
+      const name = fullNameEl.value.trim();
+      const email = emailEl.value.trim();
+      const age = ageEl.value.trim();
+      const country = country
