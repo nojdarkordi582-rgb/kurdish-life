@@ -515,15 +515,35 @@
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
     const PENDING_KEY = "kurdish_life_pending_v1";
     const APPROVED_KEY = "kurdish_life_approved_v1";
     const FORMSPREE_URL = "https://formspree.io/f/mbgygnjk";
 
-    // زانیاریێن JSONBin.io یێن تە
-    const JSONBIN_BIN_ID = "6b1edb8f9ae09061bbac2bae";
-    const JSONBIN_MASTER_KEY = "$2a$10$gs6Bpi09my.XimAPjTgV.uO8pwmSqVslQNvrWyryVWiLxphHQ.RcG";
-    const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
+    const firebaseConfig = {
+      apiKey: "AIzaSyCNG2S_TO2PskfgzzfIr94N9KmTnaacp4A",
+      authDomain: "kurdish-life-86597.firebaseapp.com",
+      projectId: "kurdish-life-86597",
+      storageBucket: "kurdish-life-86597.firebasestorage.app",
+      messagingSenderId: "506980514257",
+      appId: "1:506980514257:web:4d78fd730857a4e69648f0",
+      measurementId: "G-0YTSSQ6019"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const approvedCol = collection(db, "approved_history");
 
     const formBox = document.getElementById("formBox");
     const statusMsg = document.getElementById("statusMsg");
@@ -631,60 +651,49 @@
         .replace(/"/g, "&quot;");
     }
 
-    async function fetchGlobalApproved() {
-      if (!JSONBIN_BIN_ID || JSONBIN_BIN_ID === "YOUR_BIN_ID") {
-        globalApprovedItems = loadItems(APPROVED_KEY);
-        renderAll();
-        return;
-      }
-
-      try {
-        const res = await fetch(`${JSONBIN_URL}/latest`, {
-          headers: {
-            "X-Master-Key": JSONBIN_MASTER_KEY
-          }
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data.record)) {
-            globalApprovedItems = data.record;
-          } else if (data.record && Array.isArray(data.record.items)) {
-            globalApprovedItems = data.record.items;
-          } else {
-            globalApprovedItems = [];
-          }
-          saveItems(APPROVED_KEY, globalApprovedItems);
-        } else {
-          globalApprovedItems = loadItems(APPROVED_KEY);
-        }
-      } catch (_) {
-        globalApprovedItems = loadItems(APPROVED_KEY);
-      }
-      renderAll();
+    async function saveGlobalApprovedItem(item) {
+      await addDoc(approvedCol, {
+        name: item.name,
+        email: item.email || "",
+        age: item.age,
+        country: item.country,
+        city: item.city,
+        title: item.title || "",
+        text: item.text,
+        createdAt: serverTimestamp()
+      });
     }
 
-    async function saveGlobalApproved(items) {
-      if (!JSONBIN_BIN_ID || JSONBIN_BIN_ID === "YOUR_BIN_ID") {
-        throw new Error("Bin ID نەهاتییە دانان");
-      }
+    function listenGlobalApproved() {
+      globalApprovedItems = loadItems(APPROVED_KEY);
+      renderAll();
 
-      const res = await fetch(JSONBIN_URL, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Master-Key": JSONBIN_MASTER_KEY
+      const q = query(approvedCol, orderBy("createdAt", "desc"));
+      onSnapshot(
+        q,
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            items.push({
+              id: docSnap.id,
+              ...docSnap.data()
+            });
+          });
+          globalApprovedItems = items;
+          saveItems(APPROVED_KEY, items);
+          renderAll();
         },
-        body: JSON.stringify({ items })
-      });
-
-      if (!res.ok) {
-        throw new Error(`کۆدی ${res.status}`);
-      }
+        (err) => {
+          console.error("Firestore listen error:", err);
+          globalApprovedItems = loadItems(APPROVED_KEY);
+          renderAll();
+        }
+      );
     }
 
     function renderAll() {
       const pending = loadItems(PENDING_KEY);
-      const approved = globalApprovedItems.length ? globalApprovedItems : loadItems(APPROVED_KEY);
+      const approved = globalApprovedItems;
 
       if (!pending.length) {
         pendingList.innerHTML = "<p style='color:#cbd5e1;font-size:0.9rem;'>نھا هیچ پێزانینەکا نەپەسەندکری د گروپی دا نینە.</p>";
@@ -699,9 +708,10 @@
               <strong>دەولەت:</strong> ${escapeHtml(item.country)} |
               <strong>باژێر:</strong> ${escapeHtml(item.city)}
             </div>
-            <h4 style="color:#f6c445;margin-bottom:4px;">${escapeHtml(item.title || "پێزانینا مێژوویا کوردی")}</h4>
+            <h4 style="color:#f6c445;margin-bottom:4px;">${escapeHtml(item.title || "پێزانی
+                    <h4 style="color:#f6c445;margin-bottom:4px;">${escapeHtml(item.title || "پێزانینا مێژوویا کوردی")}</h4>
             <p style="margin-bottom:10px;">${escapeHtml(item.text)}</p>
-                        <div class="btn-row" style="margin-bottom:0;">
+            <div class="btn-row" style="margin-bottom:0;">
               <button type="button" class="action-btn btn-approve" onclick="approveItem('${item.id}')">پەسەند بکە د گروپی دا</button>
               <button type="button" class="action-btn btn-reject" onclick="rejectItem('${item.id}')">ڕەد بکە</button>
             </div>
@@ -733,19 +743,21 @@
       }
     }
 
-    function approveItem(id) {
+    async function approveItem(id) {
       const pending = loadItems(PENDING_KEY);
       const target = pending.find((x) => x.id === id);
       if (!target) return;
 
       const remaining = pending.filter((x) => x.id !== id);
       saveItems(PENDING_KEY, remaining);
-
-      globalApprovedItems.unshift(target);
-      saveItems(APPROVED_KEY, globalApprovedItems);
       renderAll();
-      saveGlobalApproved(globalApprovedItems).catch(() => {});
-      statusMsg.textContent = "پێزانین د گروپی دا هاتە پەسەندکرن و ل لایێ دی خویا بوو.";
+
+      try {
+        await saveGlobalApprovedItem(target);
+        statusMsg.textContent = "پێزانین د گروپی دا هاتە پەسەندکرن و ل Firestoreـێ هاتە پاشەکەفتکرن.";
+      } catch (err) {
+        statusMsg.textContent = "پێزانین ل ناڤ مۆبایلێ پەسەند بوو، لێ خەلەتی د Firestoreـێ دا چێبوو: " + err.message;
+      }
     }
 
     function rejectItem(id) {
@@ -835,7 +847,6 @@
       }
 
       const newItem = {
-        id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
         name,
         email,
         age,
@@ -845,22 +856,25 @@
         text
       };
 
-      statusMsg.textContent = "خەریکە بۆ هەمی مۆبایلا پاشەکەفت دکەت...";
+      statusMsg.textContent = "خەریکە د Firestoreـێ دا بۆ هەمی مۆبایلا پاشەکەفت دکەت...";
 
       try {
-        const baseList = globalApprovedItems.length ? globalApprovedItems : loadItems(APPROVED_KEY);
-        const updated = [newItem, ...baseList];
-        await saveGlobalApproved(updated);
-        globalApprovedItems = updated;
-        saveItems(APPROVED_KEY, updated);
+        await saveGlobalApprovedItem(newItem);
         titleEl.value = "";
         infoTextEl.value = "";
-        renderAll();
-        statusMsg.textContent = "پێزانین ب سەرکەفتوویی هاتە زێدەکرن و ل دەڤ هەمی خەلکی دیار بوو.";
+        statusMsg.textContent = "پێزانین ب سەرکەفتوویی د Firestoreـێ دا هاتە زێدەکرن و ل دەڤ هەمی خەلکی دیار بوو.";
       } catch (err) {
         statusMsg.textContent = "خەلەتی د پاشەکەفتکرنا ئۆنلاین دا چێبوو: " + err.message;
       }
     }
+
+    window.openPages = openPages;
+    window.showWelcomeGate = showWelcomeGate;
+    window.toggleForm = toggleForm;
+    window.approveItem = approveItem;
+    window.rejectItem = rejectItem;
+    window.handleSubmit = handleSubmit;
+    window.addByButton = addByButton;
 
     (function initAdminButton() {
       const adminBtn = document.getElementById("btnAdminAdd");
@@ -896,7 +910,7 @@
     })();
 
     bindWelcomeButton();
-    fetchGlobalApproved();
+    listenGlobalApproved();
   </script>
 </body>
 </html>
