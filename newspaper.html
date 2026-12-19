@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ڕۆژناما ژیانا کوردی | نوژدار دژوار دۆسکی</title>
+  <title>گەنجینەیا کوردی  | نوژدار دژوار دۆسکی</title>
   <style>
     * {
   box-sizing: border-box;
@@ -134,7 +134,7 @@ select {
     <p class="newspaper-subtitle">دەنگ و زانیاری و نڤیسینێن کوردی ژ هەر جهان</p>
     <div class="top-actions">
       <button type="button" class="btn-send-article" id="btnOpenForm">هنارتنا بابەتی</button>
-      <a href="index.html" class="back-link">→ مێژوویا کوردی</a>
+      <a href="index.html" class="back-link">→ زڤرین </a>
     </div>
   </header>
 
@@ -163,7 +163,7 @@ select {
           <textarea id="articleContent" placeholder="بابەتێ خۆ ل ڤێرێ بنڤیسە..." required></textarea>
         </div>
 
-        <button type="submit" class="btn-submit" id="btnPublishNow">بەلاڤ بکە د ڕۆژنامێ دا</button>
+        <button type="submit" class="btn-submit" id="btnPublishNow">بو من فرێبکە</button>
       </form>
 
       <p class="status-msg" id="statusMsg"></p>
@@ -177,11 +177,11 @@ select {
     </section>
   </main>
 
-  <div class="bottom-ad-bar" aria-label="ڕیکلام">
+  <div class="bottom-ad-bar" aria-label="">
     <div class="bottom-ad-track">
       <span class="ad-text">
-        <span class="ad-badge">ڕیکلام</span>
-        پڕۆژەیێ ژیانا کوردی — دروستکەر: نوژدار دژوار دۆسکی | بابەت و نڤیسینێن خۆ ل گەل مە بەلاڤ بکە
+        <span class="ad-badge"></span>
+        گەنجینەیا کوردی — دروستکەر: نوژدار دژوار دۆسکی | بابەت و نڤیسینێن خۆ ل گەل مە بەلاڤ بکە
       </span>
     </div>
   </div>
@@ -297,7 +297,7 @@ select {
         }
 
         if (submitBtn) submitBtn.disabled = true;
-        statusMsg.textContent = "خەریکە ڕاستەوخۆ د ڕۆژنامێ (Firestore) دا بەلاڤ دکەت...";
+        statusMsg.textContent = "خەریکە ڕاستەوخۆ بو ڕۆژنامێ (Firestore) دا فرێدکەت...";
 
         try {
           await addDoc(articlesCol, {
@@ -310,9 +310,9 @@ select {
 
           articleTitleEl.value = "";
           articleContentEl.value = "";
-          statusMsg.textContent = "بابەت ئێکسەر هاتە بەلاڤکرن و ل دەڤ هەمی مۆبایلان دیار بوو.";
+          statusMsg.textContent = "بابەت ئێکسەر هاتە فرێکرن";
         } catch (err) {
-          statusMsg.textContent = "خەلەتی د بەلاڤکرنێ دا چێبوو: " + err.message;
+          statusMsg.textContent = "خەلەتی د فرێکرنێدا چێبوو: " + err.message;
         } finally {
           if (submitBtn) submitBtn.disabled = false;
         }
