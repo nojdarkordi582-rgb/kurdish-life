@@ -6,198 +6,66 @@
   <title>ڕۆژناما ژیانا کوردی | نوژدار دژوار دۆسکی</title>
   <style>
     * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: #070b12;
-      color: #f1f5f9;
-      min-height: 100vh;
-      padding-bottom: 64px;
-      line-height: 1.75;
-    }
-
-    .newspaper-top {
-      background: #0b1320;
-      border-bottom: 3px solid #1d9bf0;
-      padding: 26px 18px 28px;
-      text-align: center;
-    }
-
-    .newspaper-top h1 {
-      font-size: 2.1rem;
-      font-weight: 800;
-      color: #60a5fa;
-      margin-bottom: 8px;
-      letter-spacing: 0.3px;
-    }
-
-    .creator-line {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: #4ade80;
-      margin-bottom: 8px;
-      cursor: pointer;
-      display: inline-block;
-    }
-
-    .newspaper-subtitle {
-      font-size: 1.05rem;
-      color: #e2e8f0;
-      margin-bottom: 18px;
-    }
-
-    .top-actions {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-send-article {
-      background: #1da1f2;
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 24px;
-      font-size: 1rem;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(29, 161, 242, 0.28);
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-
-    .btn-send-article:hover {
-      background: #168bd4;
-    }
-
-    .btn-send-article:active {
-      transform: scale(0.98);
-    }
-
-    .back-link {
-      color: #93c5fd;
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: rgba(147, 197, 253, 0.08);
-      border: 1px solid rgba(147, 197, 253, 0.22);
-    }
-
-    .container {
-      max-width: 920px;
-      margin: 24px auto;
-      padding: 0 16px 24px;
-    }
-
-    .card {
-      background: #0f1726;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-    }
-
-    .form-box {
-      display: none;
-    }
-
-    .form-box.show {
-      display: block;
-    }
-
-    .card h2 {
-      font-size: 1.25rem;
-      color: #60a5fa;
-      margin-bottom: 14px;
-    }
-
-    .two-cols {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 560px) {
-      .two-cols {
-        grid-template-columns: 1fr;
-      }
-      .newspaper-top h1 {
-        font-size: 1.7rem;
-      }
-    }
-
-    label {
-      display: block;
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      margin-bottom: 5px;
-    }
-
-    input,
-    textarea {
-      width: 100%;
-      background: #080d16;
-      color: #ffffff;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      margin-bottom: 12px;
-    }
-
-    textarea {
-      min-height: 115px;
-      resize: vertical;
-    }
-
-    .btn-submit {
-      background: #22c55e;
-      color: #07140b;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 20px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .status-msg {
-      font-size: 0.92rem;
-      color: #86efac;
-      margin-top: 10px;
-      min-height: 22px;
-    }
-
-    .article-item {
-      background: #0a101b;
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .article-item h3 {
-      color: #60a5fa;
-      font-size: 1.12rem;
-      margin-bottom: 6px;
-    }
-
-    .article-meta {
-      color: #94a3b8;
-      font-size: 0.84rem;
-      margin-bottom: 10px;
-    }
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 20px;
+  background: #0f1612;
+  color: #e8f3ec;
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.75;
+}
+.newspaper-top,
+.card,
+.form-box,
+.article-card {
+  background: #16211b;
+  border: 1px solid rgba(110, 185, 145, 0.25);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+.newspaper-top {
+  padding: 18px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.newspaper-top h1,
+h1,
+h2 {
+  color: #58d68d;
+  margin-top: 0;
+}
+.top-actions a,
+.back-link,
+.btn-submit,
+button {
+  background: rgba(24, 58, 44, 0.72);
+  color: #e6f4ec;
+  border: 1px solid rgba(110, 185, 145, 0.35);
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 700;
+}
+.top-actions a:hover,
+.back-link:hover,
+.btn-submit:hover,
+button:hover {
+  background: rgba(34, 82, 62, 0.9);
+  border-color: rgba(110, 185, 145, 0.7);
+}
+input,
+textarea,
+select {
+  background: #0f1612;
+  color: #e8f3ec;
+  border: 1px solid rgba(110, 185, 145, 0.3);
+  border-radius: 12px;
+}
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
 
     .article-body {
       white-space: pre-wrap;
