@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ژیانا کوردی — مێژوویا کوردی | نوژدار دژوار دۆسکی</title>
+  <title>گەنجینەیا کوردی | نوژدار دژوار دۆسکی</title>
   <style>
     * {
       box-sizing: border-box;
@@ -401,13 +401,13 @@
 <body>
   <div class="welcome-gate" id="welcomeGate" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
     <div class="welcome-card">
-      <div class="welcome-badge">دروستکەرێ بەرنامەی: نوژدار دژوار دۆسکی — ژیانا کوردی</div>
-      <h2 id="welcomeTitle">بخێرهاتن بۆ بەرنامەیێ مێژوویا کوردی</h2>
+      <div class="welcome-badge">دروستکەرێ بەرنامەی: نوژدار دژوار دۆسکی</div>
+      <h2 id="welcomeTitle">بخێرهاتن بۆ بەرنامەیێ گەنجینەیا کوردی</h2>
       <p>
         ئەڤ بەرنامە ب دەستێ نوژدار دژوار دۆسکی هاتییە چێکرن. دەستێ خۆ ل دوگمەیا ل خوارێ بدە دا بچییە ناڤ پەڕێن بەرنامەی.
       </p>
       <button type="button" class="btn-welcome" id="btnWelcomeEnter">
-        توو بخێر هاتی بوو بەرنامەیێ مێژویا کوردی
+       توو بخێر هاتی بوو بەرنامەیێ گەنجینەیا کوردی
       </button>
     </div>
   </div>
@@ -416,7 +416,7 @@
     <div class="container">
       <header>
         <div class="creator-tag">دروستکەرێ بەرنامەی: نوژدار دژوار دۆسکی</div>
-        <h1>ژیانا کوردی — مێژوویا کوردی</h1>
+        <h1>گەنجینەیا کوردی</h1>
         <p>بەشێ ئێکێ بۆ پرسیار و فرێکرنا پێزانینان، و بەشێ دووێ ژی بۆ پێزانینێن مێژوویا کوردی پشتی پەسەندکرنێ د گروپی دا</p>
         <div class="nav-links">
           <a href="newspaper.html">چوون بۆ پەڕەیێ ڕۆژنامەیی</a>
@@ -431,12 +431,12 @@
           <h2>پرسیار و فرێکرنا پێزانینێ</h2>
 
           <div class="question-box">
-            ئەرێ تە دڤێت توو پێزانینەکێ دەربارەی مێژوویا کوردی بنڤێسی؟
+            ئەرێ تە دڤێت توو پێزانینەکێ دەربارەی مێژوویا کوردی بنڤێسی؟یان تە تێبینیەک هەیە؟
           </div>
 
           <div class="btn-row">
             <button type="button" class="action-btn btn-yes" id="btnYes">بەلێ، دێ نڤیسم</button>
-            <button type="button" class="action-btn btn-no" id="btnNo">نەخێر، دێ هەر دخوینم</button>
+            <button type="button" class="action-btn btn-no" id="btnNo">نەخێر، دێ خوینم</button>
           </div>
 
           <form class="form-box" id="formBox">
@@ -474,17 +474,17 @@
 
             <div>
               <label for="infoText">پێزانینا خۆ دەربارەی مێژوویا کوردی بنڤیسە:</label>
-              <textarea id="infoText" name="message" placeholder="ل ڤێرێ پێزانینا خۆ بنڤیسە..." required></textarea>
+              <textarea id="infoText" name="message" placeholder="ل ڤێرێ پێزانینا خۆ یان تێبینیا خۆ بنڤیسە..." required></textarea>
             </div>
 
-            <button type="submit" class="action-btn btn-submit" id="btnSubmit">فرێ بکە بۆ پەسەندکرنێ د گروپی دا</button>
+            <button type="submit" class="action-btn btn-submit" id="btnSubmit">فرێ بکە بۆ من</button>
           </form>
 
           <button type="button" class="action-btn btn-admin-add" id="btnAdminAdd">زێدەکرنا ڕاستەوخۆ (تایبەت ب من)</button>
           <p class="status-msg" id="statusMsg"></p>
 
           <div class="group-queue">
-            <h3>پێزانینێن فرێکری (چاڤەڕێی پەسەندکرنێ د گروپی دا)</h3>
+            <h3>پێزانینێن فرێکری بو من (چاڤەڕێی پەسەندکرنێ د گروپی دا)</h3>
             <div id="pendingList"></div>
           </div>
         </section>
@@ -512,7 +512,7 @@
       </main>
 
       <footer>
-        پڕۆژەیێ ژیانا کوردی (Kurdish Life) — دروستکەرێ بەرنامەی: نوژدار دژوار دۆسکی
+        گەنجینەیا کوردی — دروستکەرێ بەرنامەی: نوژدار دژوار دۆسکی
       </footer>
     </div>
   </div>
@@ -572,7 +572,7 @@
       if (show) {
         formBox.style.display = "block";
         formBox.classList.add("show");
-        statusMsg.textContent = "فەرموو، زانیاریێن خۆ و پێزانینا مێژوویا کوردی تژی بکە.";
+        statusMsg.textContent = "فەرموو، زانیاریێن خۆ یان تێبینیا خۆ تژی بکە.";
         if (fullNameEl) fullNameEl.focus();
       } else {
         formBox.style.display = "none";
@@ -728,7 +728,7 @@
             <h4 style="color:#f6c445;margin-bottom:4px;">${escapeHtml(item.title || "پێزانینا مێژوویا کوردی")}</h4>
             <p style="margin-bottom:10px;">${escapeHtml(item.text)}</p>
             <div class="btn-row" style="margin-bottom:0;">
-              <button type="button" class="action-btn btn-approve" onclick="approveItem('${item.id}')">پەسەند بکە د گروپی دا</button>
+              <button type="button" class="action-btn btn-approve" onclick="approveItem('${item.id}')">بومن فرێبکە</button>
               <button type="button" class="action-btn btn-reject" onclick="rejectItem('${item.id}')">ڕەد بکە</button>
             </div>
           </div>
@@ -770,7 +770,7 @@
 
       try {
         await saveGlobalApprovedItem(target);
-        statusMsg.textContent = "پێزانین د گروپی دا هاتە پەسەندکرن و ل Firestoreـێ هاتە پاشەکەفتکرن.";
+        statusMsg.textContent = "پێزانین بو من هاتە فرێکرن  Firestoreـێ هاتە پاشەکەفتکرن.";
       } catch (err) {
         statusMsg.textContent = "پێزانین ل ناڤ مۆبایلێ پەسەند بوو، لێ خەلەتی د Firestoreـێ دا چێبوو: " + err.message;
       }
