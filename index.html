@@ -22,6 +22,12 @@
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 4px 12px rgba(246, 196, 69, 0.35));
 }
+.lang-wrap { position: relative; display: inline-block; margin-bottom: 14px; }
+.lang-btn { background: rgba(246,196,69,0.14); color: #f9d67a; border: 1px solid rgba(246,196,69,0.45); padding: 6px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+.lang-menu { display: none; position: absolute; top: 118%; right: 50%; transform: translateX(50%); background: #14211c; border: 1px solid rgba(246,196,69,0.45); border-radius: 14px; overflow: hidden; min-width: 165px; z-index: 1000; }
+.lang-menu.show { display: block; }
+.lang-menu button { display: block; width: 100%; background: transparent; color: #f3f7f5; border: none; padding: 10px 14px; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+.lang-menu button:hover { background: rgba(246,196,69,0.22); color: #f9d67a; }
     
     .btn-admin-add {
       background: #f6c445;
@@ -428,6 +434,14 @@
   <div class="app-main-wrap locked" id="appMainWrap">
     <div class="container">
       <header>
+        <div class="lang-wrap">
+  <button type="button" class="lang-btn" id="langBtn" onclick="toggleLangMenu()">زمان ▾</button>
+  <div class="lang-menu" id="langMenu">
+    <button type="button" onclick="setLanguage('ku')">بادینی</button>
+    <button type="button" onclick="setLanguage('ckb')">سۆرانی</button>
+    <button type="button" onclick="setLanguage('ar')">عەرەبی (العربية)</button>
+  </div>
+        </div>
         <div class="bismillah">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِیمِ</div>
         <h1>گەنجینەیا کوردی</h1>
         <p>تە دڤێت چ بابەت بخوینی وی بابەتی کلیک لسەر بکە</p>
@@ -921,5 +935,35 @@
 
     listenGlobalApproved();
   </script>
+  <script>
+  function toggleLangMenu() {
+    const m = document.getElementById('langMenu');
+    if (m) m.classList.toggle('show');
+  }
+  function setLanguage(lang) {
+    localStorage.setItem('siteLang', lang);
+    applyLanguage(lang);
+    const m = document.getElementById('langMenu');
+    if (m) m.classList.remove('show');
+  }
+  function applyLanguage(lang) {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = 'rtl';
+    const b = document.getElementById('langBtn');
+    if (b) b.textContent = lang === 'ar' ? 'اللغة ▾' : (lang === 'ckb' ? 'زمان (سۆرانی) ▾' : 'زمان ▾');
+    document.querySelectorAll('[data-ku][data-ckb][data-ar]').forEach(el => {
+      el.textContent = el.getAttribute(lang === 'ar' ? 'data-ar' : (lang === 'ckb' ? 'data-ckb' : 'data-ku'));
+    });
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    applyLanguage(localStorage.getItem('siteLang') || 'ku');
+  });
+  window.addEventListener('click', (e) => {
+    if (!e.target.closest('.lang-wrap')) {
+      const m = document.getElementById('langMenu');
+      if (m) m.classList.remove('show');
+    }
+  });
+</script>
 </body>
 </html>
